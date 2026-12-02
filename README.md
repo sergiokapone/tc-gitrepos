@@ -11,7 +11,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **1.2**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **1.2.1**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -45,10 +45,10 @@ Freeware. Version **1.2**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-1.2.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-1.2.1.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-1.2.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-1.2.1.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -138,7 +138,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.2.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.2.1.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -215,6 +215,8 @@ Overview=1
 Theme=auto
 ; uk / ru / en / auto (= Total Commander)
 Language=auto
+; 1 = write GitRepos.log next to the plugin (calls of Total Commander and their duration), for bug reports
+Debug=0
 
 [View]
 ; the patch viewer (these two are also switched with L and W and remembered)
@@ -233,7 +235,7 @@ Coming from the **gitview** plugin: GitRepos reads the repositories of your `git
 - The state of a repository is two quick git commands (`status`, `log -1`); the origin URL is read straight from `.git\config`. All repositories are done in parallel in the background; a state is kept for 30 seconds and dropped at once when git itself changes something (commit, checkout, fetch, ...).
 - Lists of branches, tags, commits and changes are parsed once and reused for every icon and column.
 - Typical numbers: 80 repositories with all columns in about 2 seconds in the background; opening the root again about 30 ms; 300 commits about 0.1 s. The first visit to a Releases folder waits for GitHub (about 0.5 s), then 10 minutes from the cache.
-- Changes you make outside git (editing a file) show up after at most 30 seconds, or at once with Ctrl+R.
+- Entering the plugin again shows the state of the last 5 minutes at once (as long as git itself has not changed) and refreshes it in the background. Changes you make outside git (editing a file) show up after the next refresh, or at once with **Ctrl+R**.
 
 ## Safety and privacy
 
@@ -251,11 +253,16 @@ Coming from the **gitview** plugin: GitRepos reads the repositories of your `git
 
 ## Changelog
 
+### 1.2.1 (2026-12-02)
+- **Entering the plugin is fast again.** The icons and columns of the root no longer wait for about a hundred `git` runs (the panel used to stand for ~2 seconds). They use the state read within the last 5 minutes while git has not changed (index, HEAD, refs); the background round refreshes it. Entering the plugin again is no longer taken for Ctrl+R (that dropped every state and scanned the disk again); **Ctrl+R** still re-reads everything.
+- The `..` row no longer makes the plugin look for repositories again and again.
+- `Debug=1` in `GitRepos.ini` writes `GitRepos.log` next to the plugin (every call of Total Commander with its duration), for bug reports.
+
 ### 1.2 (2026-12-02)
 - **→ Repository on GitHub** in every repository whose `origin` is on GitHub: Enter opens its page in the browser (next to → Working folder; Alt+Enter on any item already opened its own page).
 
 ### 1.1 (2026-11-27)
-- **Patch viewer** (Lister plugin, `GitRepos-Lister-1.2.zip`): commit cards, a clickable file table with bars, file banners, old / new line numbers, tinted lines, changed words marked; `]` `[` `L` `W`.
+- **Patch viewer** (Lister plugin, `GitRepos-Lister-1.2.1.zip`): commit cards, a clickable file table with bars, file banners, old / new line numbers, tinted lines, changed words marked; `]` `[` `L` `W`.
 - **ⓘ Overview** in the root and in every repository.
 - The version is in the DLL (`version=` in `pluginst.inf`).
 

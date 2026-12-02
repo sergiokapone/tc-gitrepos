@@ -29,6 +29,9 @@ Theme=auto
 ; uk / ru / en / auto (= Total Commander's language)
 Language=auto
 
+; 1 = write GitRepos.log next to the plugin (calls of Total Commander and their duration), for bug reports
+Debug=0
+
 ; the patch viewer (Lister part; it reads the GitRepos.ini next to GitRepos.wlx64). L and W switch these and remember them.
 [View]
 LineNumbers=1
