@@ -1,4 +1,4 @@
-GitRepos 1.2.1 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 1.3 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,15 +7,16 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-1.2.1.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-1.3.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-1.2.1.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-1.3.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
   logged in ("gh auth login") for private releases and more GitHub requests per hour.
 
 THE ROOT
+  - The plugin root has two folders: "Local" (everything below + Overview) and "GitHub" (cloud sign).
   - Every git repository under <drive of Total Commander>\Projects (5 levels deep) is a folder.
     Other places: Roots= (several folders) and Repos= (single repositories) in GitRepos.ini.
   - Icons: clean / uncommitted changes / commits not pushed.
@@ -23,7 +24,15 @@ THE ROOT
     Commit, Subject (last commit), Author, Remote (origin URL), Path.
   - States are read in the background, several repositories at once.
 
+GITHUB (the folder "GitHub" with a cloud sign in the root)
+  - Your repositories on GitHub, also the ones that are not on this PC (needs "gh auth login",
+    a Token= or GitHubUser= in GitRepos.ini). Columns: language, stars, private/public, cloned.
+  - Inside: README.md, Releases, the page on GitHub, the working folder (when cloned) and
+    "Clone...": asks, runs git clone into the first folder of Roots= and goes there.
+  - Ctrl+R asks GitHub again.
+
 INSIDE A REPOSITORY
+  README.md       the README of the repository; Enter/F3 shows it in colour (Lister part)
   Branches        local and remote branches; current one marked; ahead/behind; Enter = its files
   Tags            all tags; Enter = the files of that tag (nothing is checked out)
   Releases        GitHub releases: assets (F5 downloads), "Release notes.md", "Source code.zip"
@@ -45,6 +54,11 @@ COMMIT AND PUSH WINDOW (theme and language of Total Commander)
   - Fetch, Pull (fast-forward only, never creates a merge), Push (sets the upstream of a new branch).
   - Right click on a file: open, show in folder, copy path, check/uncheck all, add to .gitignore.
   - Esc closes, F5 refreshes. Nothing is ever deleted or reverted.
+
+MARKDOWN (Lister part): README.md with headings, lists, quotes, code, tables, links. By default
+  only for files that TC copies to its temp folder (a README from the plugin); [View]
+  Markdown=2 in GitRepos.ini takes every .md. After updating add EXT="MD" to the detect string
+  (Lister plugins > Configure) or install the Lister zip again.
 
 PATCH VIEWER (Lister plugin: .patch, .diff, .rej and the overviews)
   - A card per commit (subject, author, dates, hash, message) and a table of its files with

@@ -29,6 +29,17 @@ Theme=auto
 ; uk / ru / en / auto (= Total Commander's language)
 Language=auto
 
+; "☁ GitHub" in the root: your repositories on GitHub (README, releases, clone); 0 = no
+GitHubFolder=1
+; the list comes with the GitHub CLI login / Token above; without them set your GitHub user name (public repositories only)
+GitHubUser=
+; hide forks / archived repositories in "☁ GitHub"; pages of 100 repositories asked from GitHub
+HideForks=0
+HideArchived=0
+GitHubPages=5
+; where "↓ Clone..." puts a repository; empty = the first folder of Roots
+CloneTo=
+
 ; 1 = write GitRepos.log next to the plugin (calls of Total Commander and their duration), for bug reports
 Debug=0
 
@@ -37,3 +48,6 @@ Debug=0
 LineNumbers=1
 Wrap=0
 FontSize=10
+; README.md in colour: 1 = the copies Total Commander makes in its temp folder (a README opened from the plugin, files from archives),
+; 2 = every .md file (put GitRepos first in the Lister plugin list), 0 = never
+Markdown=1
