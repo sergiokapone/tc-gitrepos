@@ -14,7 +14,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **1.6**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **1.7**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -50,10 +50,10 @@ Freeware. Version **1.6**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-1.6.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-1.7.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-1.6.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-1.7.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -91,6 +91,10 @@ Besides the repositories, **Local** has four filter folders, each listing only t
 **⟳ Update all...** (in Local and in every filter folder; it works on the repositories of that folder, so *↓ To pull* updates just those) asks once, then in the background (a small window shows the progress, with **Cancel**) runs `git fetch --prune` for each repository and, only where it is safe, `git pull --ff-only`: the working folder is clean, you have nothing to push, and the server has new commits. At the end one message lists what was pulled, what has new commits but needs you (changes or commits of your own) and the errors. Nothing is merged, deleted or overwritten; press **Ctrl+R** to see the new states.
 
 ### Inside a repository
+
+The first row is the **summary**: `⇅ ↑2 ↓23  origin∕dev` (two commits not pushed, 23 on the server) or `⇅ ✓ in sync  origin∕dev`. F3 shows which commits are on each side and when the server was asked last. There is no row when the branch has no upstream.
+
+**AutoFetch=15** (minutes, default 0 = off) lets the plugin run a quiet `git fetch --prune` in the background, when the root or a repository is opened, for the repositories not fetched for that long (at most 4 at the same time, never asks for a password). The arrows `↓` then are right without ⟳ Update all...; a panel shows them after the next Ctrl+R or re-entering the folder.
 
 | Item | What it is |
 |---|---|
@@ -170,7 +174,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.6.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.7.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -257,6 +261,7 @@ Threads=0
 ; "ⓘ Overview" in the root and in every repository, 0 = no
 Overview=1
 ; "☁ GitHub" folder; the user name when there is no login; hide forks / archived; where Clone puts repositories (empty = first of Roots)
+AutoFetch=0
 GitHubFolder=1
 GitHubUser=
 GitHubAffiliation=owner
@@ -308,6 +313,10 @@ Coming from the **gitview** plugin: GitRepos reads the repositories of your `git
 
 ## Changelog
 
+### 1.7 (2026-12-03)
+- **Summary row** `⇅ ↑2 ↓23  origin∕dev` as the first item of a repository; F3 lists the commits on each side.
+- **AutoFetch=** (minutes): quiet background fetch so that the arrows are up to date.
+
 ### 1.6 (2026-12-03)
 - **One root list:** repositories only on GitHub are listed together with the local ones (Status: ☁ not cloned); the folders *Local* and *☁ GitHub* are gone from the root (old paths still work).
 - Repositories cloned by F5 outside `Roots=` are remembered in the ini (`[Clones]`).
@@ -338,7 +347,7 @@ Coming from the **gitview** plugin: GitRepos reads the repositories of your `git
 - **→ Repository on GitHub** in every repository whose `origin` is on GitHub: Enter opens its page in the browser (next to → Working folder; Alt+Enter on any item already opened its own page).
 
 ### 1.1 (2026-11-27)
-- **Patch viewer** (Lister plugin, `GitRepos-Lister-1.6.zip`): commit cards, a clickable file table with bars, file banners, old / new line numbers, tinted lines, changed words marked; `]` `[` `L` `W`.
+- **Patch viewer** (Lister plugin, `GitRepos-Lister-1.7.zip`): commit cards, a clickable file table with bars, file banners, old / new line numbers, tinted lines, changed words marked; `]` `[` `L` `W`.
 - **ⓘ Overview** in the root and in every repository.
 - The version is in the DLL (`version=` in `pluginst.inf`).
 

@@ -29,6 +29,9 @@ Theme=auto
 ; uk / ru / en / auto (= Total Commander's language)
 Language=auto
 
+; minutes: a quiet "git fetch --prune" in the background (when the root or a repository is opened) for repositories not fetched for that long, so that the arrows are right; 0 = off
+AutoFetch=0
+
 ; "☁ GitHub" in the root: your repositories on GitHub (README, releases, clone); 0 = no
 GitHubFolder=1
 ; the list comes with the GitHub CLI login / Token above; without them set your GitHub user name (public repositories only)

@@ -1,4 +1,4 @@
-GitRepos 1.6 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 1.7 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-1.6.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-1.7.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-1.6.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-1.7.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
