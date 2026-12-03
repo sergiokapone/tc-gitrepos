@@ -33,6 +33,8 @@ Language=auto
 GitHubFolder=1
 ; the list comes with the GitHub CLI login / Token above; without them set your GitHub user name (public repositories only)
 GitHubUser=
+; which repositories: owner, collaborator, organization_member (comma-separated; "name (owner)" for the ones of others)
+GitHubAffiliation=owner
 ; hide forks / archived repositories in "☁ GitHub"; pages of 100 repositories asked from GitHub
 HideForks=0
 HideArchived=0

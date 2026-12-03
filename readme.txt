@@ -1,4 +1,4 @@
-GitRepos 1.3 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 1.5 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-1.3.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-1.5.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-1.3.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-1.5.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
@@ -24,10 +24,19 @@ THE ROOT
     Commit, Subject (last commit), Author, Remote (origin URL), Path.
   - States are read in the background, several repositories at once.
 
+FILTERS AND UPDATE ALL (in "Local")
+  - Folders "Need attention", "With changes", "To push", "To pull" list only the matching repositories.
+  - "Update all..." (in Local and in every filter folder): git fetch --prune for each repository of
+    that folder and, only where safe (clean working folder, nothing to push, new commits on the
+    server), git pull --ff-only. One summary at the end. Nothing is merged, deleted or overwritten.
+
 GITHUB (the folder "GitHub" with a cloud sign in the root)
+  - Without a login the folder holds a file that says why and what to do (gh auth login, or
+    GitHubUser= / Token= in GitRepos.ini); F3 shows it.
   - Your repositories on GitHub, also the ones that are not on this PC (needs "gh auth login",
     a Token= or GitHubUser= in GitRepos.ini). Columns: language, stars, private/public, cloned.
-  - Inside: README.md, Releases, the page on GitHub, the working folder (when cloned) and
+  - Inside (no clone needed): README.md, Branches and Tags (files, F3/F5), Releases, Commits
+    (F3 = the patch), the page on GitHub, the working folder (when cloned) and
     "Clone...": asks, runs git clone into the first folder of Roots= and goes there.
   - Ctrl+R asks GitHub again.
 
