@@ -1,4 +1,4 @@
-GitRepos 1.5 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 1.6 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,16 +7,16 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-1.5.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-1.6.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-1.5.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-1.6.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
   logged in ("gh auth login") for private releases and more GitHub requests per hour.
 
 THE ROOT
-  - The plugin root has two folders: "Local" (everything below + Overview) and "GitHub" (cloud sign).
+  - The plugin root is one list: repositories on this PC, and those only on GitHub (Status "not cloned"), then the filters, Overview and Update all.
   - Every git repository under <drive of Total Commander>\Projects (5 levels deep) is a folder.
     Other places: Roots= (several folders) and Repos= (single repositories) in GitRepos.ini.
   - Icons: clean / uncommitted changes / commits not pushed.
@@ -30,7 +30,7 @@ FILTERS AND UPDATE ALL (in "Local")
     that folder and, only where safe (clean working folder, nothing to push, new commits on the
     server), git pull --ff-only. One summary at the end. Nothing is merged, deleted or overwritten.
 
-GITHUB (the folder "GitHub" with a cloud sign in the root)
+GITHUB (repositories only on GitHub are in the root list)
   - Without a login the folder holds a file that says why and what to do (gh auth login, or
     GitHubUser= / Token= in GitRepos.ini); F3 shows it.
   - Your repositories on GitHub, also the ones that are not on this PC (needs "gh auth login",

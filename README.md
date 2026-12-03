@@ -6,7 +6,7 @@
 - **Shows the state of every repository** in columns: branch, `✓ clean` / `3 modified 1 new`, `↑2` to push, `↓3` to pull, the last commit.
 - **ⓘ Overview** of all repositories and of each one: history, activity, authors, file types, the most changed files.
 - **Filters and Update all**: folders for repositories that need attention, and one command that fetches (and safely fast-forwards) all of them.
-- **☁ GitHub**: all your repositories on GitHub (also the ones not on this PC) with README, releases and *Clone*.
+- **One list of all repositories**: those on this PC with their state, and those only on GitHub (marked ☁ not cloned) with README, releases and *Clone*.
 - **README** of every repository one keypress away, drawn in colour.
 - **Branches, tags, releases** as folders, with their files, release assets and notes.
 - **Patch viewer**: commits and diffs with line numbers, tinted added / removed lines and the changed words marked.
@@ -14,7 +14,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **1.5**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **1.6**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -50,10 +50,10 @@ Freeware. Version **1.5**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-1.5.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-1.6.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-1.5.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-1.6.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -63,7 +63,7 @@ Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder an
 
 ### The root: all repositories
 
-The root of the plugin has two folders: **Local** (all repositories on this PC and **ⓘ Overview**) and **☁ GitHub** (see below). Paths without `Local` (old bookmarks) still work.
+The root of the plugin is one list of all your repositories: the ones on this PC with their state, and the ones that are only on GitHub (marked **☁ not cloned**, see below), then the four filter folders, **ⓘ Overview** and **⟳ Update all...**. Old paths with `Local\` or `☁ GitHub\` still work.
 
 Every git repository found in your projects folder is a folder of its own. By default GitRepos searches `<drive of Total Commander>\Projects` five levels deep; change it with `Roots=` (several folders allowed) and add single repositories elsewhere with `Repos=` (see [Settings](#settings)). A repository inside another repository is not searched; list it in `Repos=`.
 
@@ -107,11 +107,12 @@ Besides the repositories, **Local** has four filter folders, each listing only t
 
 ### ☁ GitHub: your repositories
 
-The root has one more folder, **☁ GitHub**: all your repositories on GitHub, also the ones that are not on this PC (the list comes from the GitHub API with your `gh auth login` or `Token=`; without a login set `GitHubUser=` and you see the public ones).
+The repositories that are on GitHub but not on this PC are in the same root list, marked **☁ not cloned** in the Status column (`GitHubFolder=0` hides them). The list comes from the GitHub API (the list comes from the GitHub API with your `gh auth login` or `Token=`; without a login set `GitHubUser=` and you see the public ones).
 
 - Columns: *Branch* = the main language, *Status* = `★ stars  public / private  fork  archived  ✓ cloned`, *Subject* = the description, date = the last push. Repositories that already exist in your folders are marked `✓ cloned`.
 - Inside a repository, **without cloning it**: **README.md**, **Branches** and **Tags** (Enter opens the files of that branch or tag, F3 views a file, F5 copies it out), **Releases** (assets, notes, source zip), **Commits** (F3 shows the commit as a patch, F5 saves it), **→ Repository on GitHub**, **→ Working folder** (when it is cloned) and **↓ Clone...**. All of it comes from the GitHub API (one request per folder, kept for 5 minutes); private repositories need the login.
 - **↓ Clone...** asks for confirmation, then runs `git clone` in a console window into the first folder of `Roots=` (or `CloneTo=`) and takes the panel to the new folder. If the folder is already there it only goes to it.
+- **F5 on ↓ Clone...** clones into the folder of the other panel (after the same confirmation; the panel stays where it is).
 - Without a login the folder holds one file that says why (not signed in, token rejected, rate limit, no network) and what to do (F3 shows it): install the [GitHub CLI](https://cli.github.com/) and run `gh auth login`, or set `GitHubUser=` (public repositories only, 60 requests an hour) or `Token=` in the ini. Local repositories never need a login.
 - The list is kept for 5 minutes; **Ctrl+R** asks again. `HideForks=1`, `HideArchived=1`, `GitHubFolder=0` tune or remove it. By default only your own repositories are listed; `GitHubAffiliation=owner,collaborator,organization_member` adds the ones of your organisations and those you collaborate on (shown as `name (owner)`).
 
@@ -169,7 +170,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.5.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.6.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -307,6 +308,11 @@ Coming from the **gitview** plugin: GitRepos reads the repositories of your `git
 
 ## Changelog
 
+### 1.6 (2026-12-03)
+- **One root list:** repositories only on GitHub are listed together with the local ones (Status: ☁ not cloned); the folders *Local* and *☁ GitHub* are gone from the root (old paths still work).
+- Repositories cloned by F5 outside `Roots=` are remembered in the ini (`[Clones]`).
+- **F5 on ↓ Clone...** clones into the folder of the other panel.
+
 ### 1.5 (2026-12-03)
 - **☁ GitHub: Branches, Tags, files and Commits** of a repository that is not cloned, through the GitHub API (read files, copy them out, view a commit as a patch).
 - **Markdown viewer: links are clickable.**
@@ -332,7 +338,7 @@ Coming from the **gitview** plugin: GitRepos reads the repositories of your `git
 - **→ Repository on GitHub** in every repository whose `origin` is on GitHub: Enter opens its page in the browser (next to → Working folder; Alt+Enter on any item already opened its own page).
 
 ### 1.1 (2026-11-27)
-- **Patch viewer** (Lister plugin, `GitRepos-Lister-1.5.zip`): commit cards, a clickable file table with bars, file banners, old / new line numbers, tinted lines, changed words marked; `]` `[` `L` `W`.
+- **Patch viewer** (Lister plugin, `GitRepos-Lister-1.6.zip`): commit cards, a clickable file table with bars, file banners, old / new line numbers, tinted lines, changed words marked; `]` `[` `L` `W`.
 - **ⓘ Overview** in the root and in every repository.
 - The version is in the DLL (`version=` in `pluginst.inf`).
 
