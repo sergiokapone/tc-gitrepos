@@ -14,7 +14,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **1.7**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **1.8**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -50,10 +50,10 @@ Freeware. Version **1.7**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-1.7.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-1.8.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-1.7.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-1.8.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -151,7 +151,7 @@ Enter on **✎ Commit and Push...** (or on a file in **Changes**) opens a window
 - **Left:** the changed files with a check box. **Checked = in the next commit** (`git add`), unchecked = not (`git restore --staged`). Click the box, press Space or double-click.
 - **Right:** the coloured diff of the selected file.
 - **Bottom:** the commit message; **Commit** (Ctrl+Enter) and **Commit + Push**. When no file is checked, the window offers to commit all changes.
-- **Top:** the branch with `↑ ↓`, and **Fetch**, **Pull** and **Push**. Pull only fast-forwards (`git pull --ff-only`), so it never creates a merge commit behind your back. The first push of a new branch sets its upstream (`git push -u origin HEAD`).
+- **Top:** the branch with `↑ ↓`, and **Fetch**, **Pull** and **Push**. The buttons carry the numbers (**Push ↑2**, **Pull ↓3**); when nothing is left to commit and something is not pushed, **Push** is the highlighted button and the right pane lists the commits on each side. Pull only fast-forwards (`git pull --ff-only`), so it never creates a merge commit behind your back. The first push of a new branch sets its upstream (`git push -u origin HEAD`).
 - Right-click a file: open it, show it in its folder (Total Commander), copy the path, check all / uncheck all, add it to `.gitignore`.
 - What git says (errors included) appears in the right pane; network commands run in the background, the window stays responsive. Esc closes, F5 refreshes; afterwards the panel shows the new state.
 
@@ -174,7 +174,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.7.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.8.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -312,6 +312,13 @@ Coming from the **gitview** plugin: GitRepos reads the repositories of your `git
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 1.8 (2026-12-04)
+- **The root opens at once:** the list of GitHub repositories is kept in a file next to the plugin (`GitRepos.github.cache`) and renewed in the background (before, the first opening of every Total Commander session waited ~2 s for GitHub).
+- **F4 on the README** of a local repository edits it in place (Total Commander puts the saved file back); before, saving ended with a transfer error. Every other file inside a repository stays read-only.
+- **Commit window:** buttons show **Push ↑N** / **Pull ↓N**; after the last commit the right pane lists what is not pushed / not pulled, and Push is highlighted.
+- **Entering the plugin is fast:** the states of the repositories (branch, changes, ahead / behind) are kept in `GitRepos.state.cache` next to the plugin and shown at once after Total Commander starts; they are renewed in the background (at a low priority, never while you open a folder). Icons and columns never wait for `git` any more, and a running AutoFetch does not make the panel stall.
+- **F3 on `→ Working folder` and `→ Repository on GitHub`** shows the target (a path / a link) instead of an error; Enter works as before.
 
 ### 1.7 (2026-12-03)
 - **Summary row** `⇅ ↑2 ↓23  origin∕dev` as the first item of a repository; F3 lists the commits on each side.
