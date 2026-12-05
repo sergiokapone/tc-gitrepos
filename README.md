@@ -14,7 +14,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **2.0**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **2.1**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -50,10 +50,10 @@ Freeware. Version **2.0**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-2.0.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-2.1.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-2.0.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-2.1.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -174,7 +174,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-2.0.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-2.1.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -314,6 +314,10 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 2.1 (2026-12-05)
+- **Website:** a repository with GitHub Pages gets the row `Website` (Enter opens the site, F3 shows the address, the branch and folder it is built from, and the build status); the repositories without Pages do not get it.
+- **README:** the file named README (README.md, then .markdown, .txt) is shown, not `README-html.md` or `README_UA.md` that happened to sort first.
 
 ### 2.0 (2026-12-05)
 - **No double icons:** the special rows (Need attention, With changes, Update all, Overview) lost the symbol in front of the name; the icon alone marks them. Arrows stay where they say something: → (jump), ↑ / ↓ (push / pull). Commit and Push... has a pencil icon and the summary row an up-down arrows icon, both instead of a folder. Settings has a gear icon. The section folders (Branches, Tags, Releases, Commits, Changes, Working folder, GitHub) are tinted in their own colour with a large white glyph, so that they differ at 16 px; the git diamond on a repository is bigger.
