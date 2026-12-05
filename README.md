@@ -14,7 +14,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **1.8**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **1.8.1**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -50,10 +50,10 @@ Freeware. Version **1.8**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-1.8.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-1.8.1.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-1.8.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-1.8.1.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -174,7 +174,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.8.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.8.1.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -209,7 +209,9 @@ The plugin offers these fields to Total Commander (*Configuration › Options �
 | **Author** | author of the last commit | author of the last commit | author | | release author / uploader |
 | **Remote** | origin URL | | | | release page / download URL |
 | **Path** | working folder | | | | |
-| **Downloads** | | | | | download count |
+| **Downloads** | | | | | download count (sum for a release, per file inside it) |
+
+To see the download counts, add a column with `[=<fs>.Downloads]` to the plugin's column set (it is empty outside the *Releases* folder).
 
 The plugin also suggests a default column set (Branch, Status, Last commit, Size, Date); `DefaultColumns=0` in the ini turns that off.
 
@@ -234,7 +236,7 @@ The plugin also suggests a default column set (Branch, Status, Last commit, Size
 
 Everything works without settings. To change something, copy `GitRepos.ini.example` to `GitRepos.ini` next to the plugin:
 
-```ini
+``ini
 [GitRepos]
 ; folders searched for repositories (";"-separated, %VARIABLES% allowed); default: <drive of TC>\Projects
 Roots=D:\Projects;E:\Work
@@ -256,6 +258,8 @@ Releases=50
 SourceZip=1
 ; the plugin's default columns, 0 = Total Commander's usual columns
 DefaultColumns=1
+; "→ Working folder" opens the folder in the other panel (1) or in this one (0)
+WorkFolderOtherPanel=0
 ; parallel git processes for the root (0 = number of CPUs, at most 8)
 Threads=0
 ; "ⓘ Overview" in the root and in every repository, 0 = no
@@ -282,7 +286,7 @@ Wrap=0
 FontSize=10
 ; Markdown: 1 = README copies in the temp folder, 2 = every .md, 0 = never
 Markdown=1
-```
+``
 
 The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitRepos`); `Theme` and `Language` can go there too.
 
@@ -312,6 +316,10 @@ Coming from the **gitview** plugin: GitRepos reads the repositories of your `git
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 1.8.1 (2026-12-05)
+- **`→ Working folder` can open in the other panel:** `WorkFolderOtherPanel=1` in `GitRepos.ini` (default 0 = this panel, as before).
+- **Download counts** are documented: the *Downloads* column (sum per release, per file inside a release); add `[=<fs>.Downloads]` to the column set.
 
 ### 1.8 (2026-12-04)
 - **The root opens at once:** the list of GitHub repositories is kept in a file next to the plugin (`GitRepos.github.cache`) and renewed in the background (before, the first opening of every Total Commander session waited ~2 s for GitHub).

@@ -1,4 +1,4 @@
-GitRepos 1.8 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 1.8.1 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-1.8.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-1.8.1.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-1.8.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-1.8.1.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
@@ -47,7 +47,7 @@ INSIDE A REPOSITORY
   Releases        GitHub releases: assets (F5 downloads), "Release notes.md", "Source code.zip"
   Commits         the last 300 commits; Enter/F3 = the patch, F5 = save as .patch
   Changes         uncommitted files; F3 = the diff, Enter = the commit window
-  -> Working folder        Enter goes to the real folder
+  -> Working folder        Enter goes to the real folder (WorkFolderOtherPanel=1 in the ini: in the other panel)
   -> Repository on GitHub  Enter opens the repository page on GitHub (origin on GitHub only)
   Commit and Push...       Enter opens the commit window; F3 = git status
   (i) Overview             F3/Enter: state, history, activity per week, authors, file types,
