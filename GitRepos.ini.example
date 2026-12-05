@@ -6,8 +6,6 @@
 Depth=5
 ; extra repositories outside Roots (";"-separated)
 Repos=
-; also take the repositories listed in gitview.json (the older gitview plugin), 0 = no
-ImportGitview=1
 ; path to git.exe; empty = from PATH, then "Program Files\Git\cmd\git.exe"
 Git=
 ; GitHub token for releases (more requests per hour, private repositories); empty = the GitHub CLI login ("gh auth token") when UseGhToken=1
@@ -20,6 +18,10 @@ Releases=50
 SourceZip=1
 ; own default columns (Branch, Status, Last commit) for the file system, 0 = Total Commander's usual columns
 DefaultColumns=1
+; "⚙ Settings" row in the root (opens this ini), 0 = hide it
+SettingsEntry=1
+; "→ Working folder" opens the folder in the other panel (1) or in this one (0)
+WorkFolderOtherPanel=0
 ; parallel git processes when the root is listed (0 = number of CPUs, at most 8)
 Threads=0
 ; "ⓘ Overview" in the root and in every repository, 0 = no

@@ -4,7 +4,7 @@
 
 - **Finds your repositories by itself.** No list to keep up to date: it looks through your projects folder.
 - **Shows the state of every repository** in columns: branch, `✓ clean` / `3 modified 1 new`, `↑2` to push, `↓3` to pull, the last commit.
-- **ⓘ Overview** of all repositories and of each one: history, activity, authors, file types, the most changed files.
+- **Overview** of all repositories and of each one: history, activity, authors, file types, the most changed files.
 - **Filters and Update all**: folders for repositories that need attention, and one command that fetches (and safely fast-forwards) all of them.
 - **One list of all repositories**: those on this PC with their state, and those only on GitHub (marked ☁ not cloned) with README, releases and *Clone*.
 - **README** of every repository one keypress away, drawn in colour.
@@ -14,7 +14,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **1.9**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **2.0**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -50,10 +50,10 @@ Freeware. Version **1.9**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-1.9.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-2.0.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-1.9.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-2.0.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -63,7 +63,7 @@ Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder an
 
 ### The root: all repositories
 
-The root of the plugin is one list of all your repositories: the ones on this PC with their state, and the ones that are only on GitHub (marked **☁ not cloned**, see below), then the four filter folders, **ⓘ Overview** and **⟳ Update all...**. Old paths with `Local\` or `☁ GitHub\` still work.
+The root of the plugin is one list of all your repositories: the ones on this PC with their state, and the ones that are only on GitHub (marked **☁ not cloned**, see below), then the four filter folders, **Overview** and **Update all...**. Old paths with `Local\` or `☁ GitHub\` still work.
 
 Every git repository found in your projects folder is a folder of its own. By default GitRepos searches `<drive of Total Commander>\Projects` five levels deep; change it with `Roots=` (several folders allowed) and add single repositories elsewhere with `Repos=` (see [Settings](#settings)). A repository inside another repository is not searched; list it in `Repos=`.
 
@@ -83,18 +83,18 @@ Besides the repositories, **Local** has four filter folders, each listing only t
 
 | Folder | Shows |
 |---|---|
-| **⚑ Need attention** | uncommitted changes, or commits to push, or commits to pull |
-| **✎ With changes** | uncommitted changes |
+| **Need attention** | uncommitted changes, or commits to push, or commits to pull |
+| **With changes** | uncommitted changes |
 | **↑ To push** | commits not pushed yet |
 | **↓ To pull** | new commits on the server |
 
-**⟳ Update all...** (in Local and in every filter folder; it works on the repositories of that folder, so *↓ To pull* updates just those) asks once, then in the background (a small window shows the progress, with **Cancel**) runs `git fetch --prune` for each repository and, only where it is safe, `git pull --ff-only`: the working folder is clean, you have nothing to push, and the server has new commits. At the end one message lists what was pulled, what has new commits but needs you (changes or commits of your own) and the errors. Nothing is merged, deleted or overwritten; press **Ctrl+R** to see the new states.
+**Update all...** (in Local and in every filter folder; it works on the repositories of that folder, so *To pull* updates just those) asks once, then in the background (a small window shows the progress, with **Cancel**) runs `git fetch --prune` for each repository and, only where it is safe, `git pull --ff-only`: the working folder is clean, you have nothing to push, and the server has new commits. At the end one message lists what was pulled, what has new commits but needs you (changes or commits of your own) and the errors. Nothing is merged, deleted or overwritten; press **Ctrl+R** to see the new states.
 
 ### Inside a repository
 
-The first row is the **summary**: `⇅ ↑2 ↓23  origin∕dev` (two commits not pushed, 23 on the server) or `⇅ ✓ in sync  origin∕dev`. F3 shows which commits are on each side and when the server was asked last. There is no row when the branch has no upstream.
+The first row is the **summary**: `↑2 ↓23  origin∕dev` (two commits not pushed, 23 on the server) or `in sync  origin∕dev`. F3 shows which commits are on each side and when the server was asked last. There is no row when the branch has no upstream.
 
-**AutoFetch=15** (minutes, default 0 = off) lets the plugin run a quiet `git fetch --prune` in the background, when the root or a repository is opened, for the repositories not fetched for that long (at most 4 at the same time, never asks for a password). The arrows `↓` then are right without ⟳ Update all...; a panel shows them after the next Ctrl+R or re-entering the folder.
+**AutoFetch=15** (minutes, default 0 = off) lets the plugin run a quiet `git fetch --prune` in the background, when the root or a repository is opened, for the repositories not fetched for that long (at most 4 at the same time, never asks for a password). The arrows `↓` then are right without Update all...; a panel shows them after the next Ctrl+R or re-entering the folder.
 
 | Item | What it is |
 |---|---|
@@ -106,17 +106,17 @@ The first row is the **summary**: `⇅ ↑2 ↓23  origin∕dev` (two commits no
 | **Changes** | uncommitted files (shown only when there are any) |
 | **→ Working folder** | Enter jumps to the real folder of the repository |
 | **→ Repository on GitHub** | Enter opens the repository page on GitHub in the browser (only when `origin` is on GitHub) |
-| **✎ Commit and Push...** | Enter opens the [commit window](#commit-and-push-window); F3 shows `git status` |
-| **ⓘ Overview** | F3 or Enter: the [overview](#overview) of this repository |
+| **Commit and Push...** | Enter opens the [commit window](#commit-and-push-window); F3 shows `git status` |
+| **Overview** | F3 or Enter: the [overview](#overview) of this repository |
 
 ### ☁ GitHub: your repositories
 
 The repositories that are on GitHub but not on this PC are in the same root list, marked **☁ not cloned** in the Status column (`GitHubFolder=0` hides them). The list comes from the GitHub API (the list comes from the GitHub API with your `gh auth login` or `Token=`; without a login set `GitHubUser=` and you see the public ones).
 
 - Columns: *Branch* = the main language, *Status* = `★ stars  public / private  fork  archived  ✓ cloned`, *Subject* = the description, date = the last push. Repositories that already exist in your folders are marked `✓ cloned`.
-- Inside a repository, **without cloning it**: **README.md**, **Branches** and **Tags** (Enter opens the files of that branch or tag, F3 views a file, F5 copies it out), **Releases** (assets, notes, source zip), **Commits** (F3 shows the commit as a patch, F5 saves it), **→ Repository on GitHub**, **→ Working folder** (when it is cloned) and **↓ Clone...**. All of it comes from the GitHub API (one request per folder, kept for 5 minutes); private repositories need the login.
-- **↓ Clone...** asks for confirmation, then runs `git clone` in a console window into the first folder of `Roots=` (or `CloneTo=`) and takes the panel to the new folder. If the folder is already there it only goes to it.
-- **F5 on ↓ Clone...** clones into the folder of the other panel (after the same confirmation; the panel stays where it is).
+- Inside a repository, **without cloning it**: **README.md**, **Branches** and **Tags** (Enter opens the files of that branch or tag, F3 views a file, F5 copies it out), **Releases** (assets, notes, source zip), **Commits** (F3 shows the commit as a patch, F5 saves it), **→ Repository on GitHub**, **→ Working folder** (when it is cloned) and **Clone...**. All of it comes from the GitHub API (one request per folder, kept for 5 minutes); private repositories need the login.
+- **Clone...** asks for confirmation, then runs `git clone` in a console window into the first folder of `Roots=` (or `CloneTo=`) and takes the panel to the new folder. If the folder is already there it only goes to it.
+- **F5 on Clone...** clones into the folder of the other panel (after the same confirmation; the panel stays where it is).
 - Without a login the folder holds one file that says why (not signed in, token rejected, rate limit, no network) and what to do (F3 shows it): install the [GitHub CLI](https://cli.github.com/) and run `gh auth login`, or set `GitHubUser=` (public repositories only, 60 requests an hour) or `Token=` in the ini. Local repositories never need a login.
 - The list is kept for 5 minutes; **Ctrl+R** asks again. `HideForks=1`, `HideArchived=1`, `GitHubFolder=0` tune or remove it. By default only your own repositories are listed; `GitHubAffiliation=owner,collaborator,organization_member` adds the ones of your organisations and those you collaborate on (shown as `name (owner)`).
 
@@ -146,7 +146,7 @@ The repositories that are on GitHub but not on this PC are in the same root list
 
 ![The Commit and Push window, dark theme](screenshots/4-commit-dark.png)
 
-Enter on **✎ Commit and Push...** (or on a file in **Changes**) opens a window in the colours of Total Commander (light or dark):
+Enter on **Commit and Push...** (or on a file in **Changes**) opens a window in the colours of Total Commander (light or dark):
 
 - **Left:** the changed files with a check box. **Checked = in the next commit** (`git add`), unchecked = not (`git restore --staged`). Click the box, press Space or double-click.
 - **Right:** the coloured diff of the selected file.
@@ -161,7 +161,7 @@ Enter on **✎ Commit and Push...** (or on a file in **Changes**) opens a window
 
 ### Overview
 
-Total Commander does not ask a file system plugin anything on F3 on a folder, so the root and every repository have an entry **ⓘ Overview**. F3 or Enter opens it (in colour with the [patch viewer](#patch-viewer-lister), as text without it); F5 copies it as a text file.
+Total Commander does not ask a file system plugin anything on F3 on a folder, so the root and every repository have an entry **Overview**. F3 or Enter opens it (in colour with the [patch viewer](#patch-viewer-lister), as text without it); F5 copies it as a text file.
 
 ![The overview of a repository](screenshots/6-overview-repo.png)
 
@@ -174,7 +174,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.9.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-2.0.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -225,11 +225,11 @@ The plugin also suggests a default column set (Branch, Status, Last commit, Size
 | Releases | **Ctrl+R** | ask GitHub again |
 | a file in a branch, tag, release | **F3 / F5** | view / copy out |
 | README.md | **Enter / F3** | the README in Lister |
-| Local, filter folders | **Enter** on *⟳ Update all...* | fetch and safe pull for the repositories of that folder |
+| Local, filter folders | **Enter** on *Update all...* | fetch and safe pull for the repositories of that folder |
 | ☁ GitHub | **Ctrl+R** | ask GitHub for the list again |
 | Commits, Changes | **Enter / F3** | patch / diff in Lister (Enter on a change opens the commit window) |
 | commit window | **Ctrl+Enter**, **F5**, **Esc** | commit, refresh, close |
-| ⓘ Overview | **Enter / F3** | the overview in Lister |
+| Overview | **Enter / F3** | the overview in Lister |
 | patch viewer | **]** / **[**, **L**, **W** | next / previous file, line numbers, wrap |
 
 ## Settings
@@ -256,13 +256,13 @@ Releases=50
 SourceZip=1
 ; the plugin's default columns, 0 = Total Commander's usual columns
 DefaultColumns=1
-; "⚙ Settings" row in the root (the settings window), 0 = hide it
+; "Settings" row in the root (the settings window), 0 = hide it
 SettingsEntry=1
-; "→ Working folder" opens the folder in the other panel (1) or in this one (0)
+; "Working folder" opens the folder in the other panel (1) or in this one (0)
 WorkFolderOtherPanel=0
 ; parallel git processes for the root (0 = number of CPUs, at most 8)
 Threads=0
-; "ⓘ Overview" in the root and in every repository, 0 = no
+; "Overview" in the root and in every repository, 0 = no
 Overview=1
 ; "☁ GitHub" folder; the user name when there is no login; hide forks / archived; where Clone puts repositories (empty = first of Roots)
 AutoFetch=0
@@ -315,6 +315,9 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 
 ## Changelog
 
+### 2.0 (2026-12-05)
+- **No double icons:** the special rows (Need attention, With changes, Update all, Overview) lost the symbol in front of the name; the icon alone marks them. Arrows stay where they say something: → (jump), ↑ / ↓ (push / pull). Commit and Push... has a pencil icon and the summary row an up-down arrows icon, both instead of a folder. Settings has a gear icon. The section folders (Branches, Tags, Releases, Commits, Changes, Working folder, GitHub) are tinted in their own colour with a large white glyph, so that they differ at 16 px; the git diamond on a repository is bigger.
+
 ### 1.9 (2026-12-05)
 - **Settings window:** the root row **⚙ Settings** (Enter) opens a window with tabs (Repositories, Panel, GitHub, Viewer): check boxes, fields and lists for the keys of `GitRepos.ini`, so nothing has to be remembered; dark and light themes, **Open ini** for the rest. Only changed values are written, comments stay; an emptied field returns the default. After OK the panel is refreshed. `SettingsEntry=0` hides the row.
 - **Removed:** the import of `gitview.json` (`ImportGitview`) - the old plugin is gone.
@@ -331,7 +334,7 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - **F3 on `→ Working folder` and `→ Repository on GitHub`** shows the target (a path / a link) instead of an error; Enter works as before.
 
 ### 1.7 (2026-12-03)
-- **Summary row** `⇅ ↑2 ↓23  origin∕dev` as the first item of a repository; F3 lists the commits on each side.
+- **Summary row** `↑2 ↓23  origin∕dev` as the first item of a repository; F3 lists the commits on each side.
 - **AutoFetch=** (minutes): quiet background fetch so that the arrows are up to date.
 
 ### 1.6 (2026-12-03)
