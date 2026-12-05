@@ -14,7 +14,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **1.8.1**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **1.9**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -50,10 +50,10 @@ Freeware. Version **1.8.1**. [Download](https://github.com/sergiokapone/tc-gitre
 
 ## Installation
 
-1. Download `GitRepos-1.8.1.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-1.9.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-1.8.1.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-1.9.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -174,7 +174,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.8.1.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-1.9.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -244,8 +244,6 @@ Roots=D:\Projects;E:\Work
 Depth=5
 ; single repositories anywhere else (";"-separated)
 Repos=D:\Tools\dotfiles
-; also take the repositories listed in gitview.json (the gitview plugin), 0 = no
-ImportGitview=1
 ; git.exe; empty = from PATH, then Program Files\Git\cmd\git.exe
 Git=
 ; GitHub token for releases; empty = the GitHub CLI login (gh auth token) when UseGhToken=1
@@ -258,6 +256,8 @@ Releases=50
 SourceZip=1
 ; the plugin's default columns, 0 = Total Commander's usual columns
 DefaultColumns=1
+; "⚙ Settings" row in the root (the settings window), 0 = hide it
+SettingsEntry=1
 ; "→ Working folder" opens the folder in the other panel (1) or in this one (0)
 WorkFolderOtherPanel=0
 ; parallel git processes for the root (0 = number of CPUs, at most 8)
@@ -290,8 +290,6 @@ Markdown=1
 
 The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitRepos`); `Theme` and `Language` can go there too.
 
-Coming from the **gitview** plugin: GitRepos reads the repositories of your `gitview.json` too (`ImportGitview=1`), so nothing gets lost; once they are in `Roots=` / `Repos=`, set it to 0.
-
 ## Speed
 
 - The list of repositories is a plain folder scan (no git started), cached for 30 seconds.
@@ -316,6 +314,10 @@ Coming from the **gitview** plugin: GitRepos reads the repositories of your `git
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 1.9 (2026-12-05)
+- **Settings window:** the root row **⚙ Settings** (Enter) opens a window with tabs (Repositories, Panel, GitHub, Viewer): check boxes, fields and lists for the keys of `GitRepos.ini`, so nothing has to be remembered; dark and light themes, **Open ini** for the rest. Only changed values are written, comments stay; an emptied field returns the default. After OK the panel is refreshed. `SettingsEntry=0` hides the row.
+- **Removed:** the import of `gitview.json` (`ImportGitview`) - the old plugin is gone.
 
 ### 1.8.1 (2026-12-05)
 - **`→ Working folder` can open in the other panel:** `WorkFolderOtherPanel=1` in `GitRepos.ini` (default 0 = this panel, as before).
