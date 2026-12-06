@@ -153,7 +153,7 @@ Enter on **Commit and Push...** (or on a file in **Changes**) opens a window in 
 - **Left:** the changed files with a check box. **Checked = in the next commit** (`git add`), unchecked = not (`git restore --staged`). Click the box, press Space or double-click.
 - **Right:** the coloured diff of the selected file.
 - **Bottom:** the commit message; **Commit** (Ctrl+Enter) and **Commit + Push**. When no file is checked, the window offers to commit all changes.
-- **Amend last** (for a mistake you notice right after committing): the checked files are added to the last commit and/or its message is replaced by the text of the field. Only for a commit that is not on a remote yet, a window asks first, and the old commit stays reachable through `git reflog`. After a push the button explains why it cannot be used.
+- **Amend / undo** (for a mistake you notice right after committing): the checked files are added to the last commit and/or its message is replaced by the text of the field. Only for a commit that is not on a remote yet, a window asks first, and the old commit stays reachable through `git reflog`. With nothing checked and an empty message the same button offers to **undo the last commit** (`git reset --soft`): its files return to the list of changes and its message to the field. After a push the button explains why it cannot be used.
 - **Top:** the branch with `↑ ↓`, and **Fetch**, **Pull** and **Push**. The buttons carry the numbers (**Push ↑2**, **Pull ↓3**); when nothing is left to commit and something is not pushed, **Push** is the highlighted button and the right pane lists the commits on each side. Pull only fast-forwards (`git pull --ff-only`), so it never creates a merge commit behind your back. The first push of a new branch sets its upstream (`git push -u origin HEAD`).
 - Right-click a file: open it, show it in its folder (Total Commander), copy the path, check all / uncheck all, add it to `.gitignore`.
 - What git says (errors included) appears in the right pane; network commands run in the background, the window stays responsive. Esc closes, F5 refreshes; afterwards the panel shows the new state.
@@ -319,7 +319,7 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 ## Changelog
 
 ### 3.2 (2026-12-06)
-- **Amend last** in the Commit and Push window: add forgotten files to the last commit and/or change its message, only while it is not pushed (git `commit --amend`, asked first; the old commit stays in `git reflog`).
+- **Amend / undo** in the Commit and Push window: add forgotten files to the last commit and/or change its message (`git commit --amend`), or, with nothing to add, **undo the last commit** (`git reset --soft`: the files return to the list of changes, the message to the field). Only while the commit is not pushed, asked first; the old commit stays in `git reflog`.
 
 ### 3.1 (2026-12-06)
 - **Open by link:** a repository of any owner by its GitHub URL, shown among your repositories, browsable without cloning.

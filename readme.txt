@@ -60,7 +60,7 @@ INSIDE A REPOSITORY
 COMMIT AND PUSH WINDOW (theme and language of Total Commander)
   - Changed files with check boxes: checked = in the next commit (git add / git restore --staged).
   - Coloured diff of the selected file.
-  - Commit message, Commit (Ctrl+Enter), Commit + Push, Amend last (forgotten files / new message for the last unpushed commit).
+  - Commit message, Commit (Ctrl+Enter), Commit + Push, Amend / undo (forgotten files, new message or undo for the last unpushed commit).
   - Fetch, Pull (fast-forward only, never creates a merge), Push (sets the upstream of a new branch).
   - Right click on a file: open, show in folder, copy path, check/uncheck all, add to .gitignore.
   - Esc closes, F5 refreshes. Nothing is ever deleted or reverted.
