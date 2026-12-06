@@ -316,6 +316,7 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 ## Changelog
 
 ### 2.2.1 (2026-12-06)
+- **Dialogs in the style of Total Commander:** the questions and messages of the plugin (Update all, clone, commit window, errors) are one own window in the colours of the TC theme (dark or light) instead of the grey system message box. **Update all...** has the same arrows icon as **Update repository**.
 - **Update repository** also asks GitHub again: a new release, a changed README or the site settings show up without pressing Ctrl+R in the Releases folder.
 
 ### 2.2 (2026-12-06)
