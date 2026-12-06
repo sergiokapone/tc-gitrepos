@@ -14,7 +14,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **3.0**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **3.1**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -50,10 +50,10 @@ Freeware. Version **3.0**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-3.0.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-3.1.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-3.0.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-3.1.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -129,6 +129,7 @@ The repositories that are on GitHub but not on this PC are in the same root list
 - Status: `↑2` commits to push, `↓3` to pull, `✓ in sync`, or `upstream gone`. The Branch column shows the upstream.
 - **Enter on a branch or tag opens its files** as they are in that commit, without checking anything out. F3 views a file, F5 copies files or whole folders out. Nothing in your working folder changes.
 - **Make the branch active** (the first row inside a local or remote branch, `git switch`): asks first. When the working folder has changes (new files too), they are stashed with `git stash push -u` under the branch you leave, nothing is lost; when you come back to that branch the plugin offers to restore them (`git stash pop`; a conflict stays in the working folder and the stash is kept). A remote branch gets a local branch with the same name that tracks it. No `--force`, no `reset --hard`; if git refuses you see its message and the state stays as it was. Unresolved conflicts block the switch. After the switch **Commits** show the history of the new current branch.
+- **Open by link** (a row in the root): paste `https://github.com/owner/repository` (or `owner/repository`) and the repository of anyone appears in the list as `repository (owner)` with branches, tags, releases, commits and README, no clone needed (a private one needs `gh auth login`). After adding, a window offers to go into it. Take it off the list with the **Del** key on its folder (nothing is deleted: there are no files). The links are kept in `GitRepos.ini`, section `[Opened]`.
 
 ### Releases (GitHub)
 
@@ -175,7 +176,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-3.0.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-3.1.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -315,6 +316,10 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 3.1 (2026-12-06)
+- **Open by link:** a repository of any owner by its GitHub URL, shown among your repositories, browsable without cloning.
+- F3 on "Already active" says that the files in a branch folder are its last commit, not the working folder.
 
 ### 3.0 (2026-12-06)
 - **Make the branch active** inside a branch folder: `git switch` with a confirmation, automatic `git stash` of the working changes under the branch you leave and an offer to restore them when you return; remote branches get a tracking local branch.
