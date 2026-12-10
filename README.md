@@ -8,13 +8,15 @@
 - **Filters and Update all**: folders for repositories that need attention, and one command that fetches (and safely fast-forwards) all of them.
 - **One list of all repositories**: those on this PC with their state, and those only on GitHub (marked ☁ not cloned) with README, releases and *Clone*.
 - **README** of every repository one keypress away, drawn in colour.
+- **Groups, Push all, Search**: your own folders in the root, one command that pushes every repository with unsent commits, and a search through the names, commit messages, file names and file contents of all repositories.
+- **Stashes, Pull requests, Issues** as folders inside a repository, and a column with the days since the last commit.
 - **Branches, tags, releases** as folders, with their files, release assets and notes.
 - **Patch viewer**: commits and diffs with line numbers, tinted added / removed lines and the changed words marked.
 - **Commit and Push window** in the Total Commander theme (light or dark).
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **3.2**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **4.0**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -51,10 +53,10 @@ Freeware. Version **3.2**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-3.2.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-4.0.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-3.2.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-4.0.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -64,7 +66,7 @@ Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder an
 
 ### The root: all repositories
 
-The root of the plugin is one list of all your repositories: the ones on this PC with their state, and the ones that are only on GitHub (marked **☁ not cloned**, see below), then the four filter folders, **Overview** and **Update all...**. Old paths with `Local\` or `☁ GitHub\` still work.
+The root of the plugin is one list of all your repositories: the ones on this PC with their state, and the ones that are only on GitHub (marked **☁ not cloned**, see below), then the four filter folders, **Overview** and **Update all**. Old paths with `Local\` or `☁ GitHub\` still work.
 
 Every git repository found in your projects folder is a folder of its own. By default GitRepos searches `<drive of Total Commander>\Projects` five levels deep; change it with `Roots=` (several folders allowed) and add single repositories elsewhere with `Repos=` (see [Settings](#settings)). A repository inside another repository is not searched; list it in `Repos=`.
 
@@ -78,6 +80,12 @@ The icon tells the state before you read anything:
 
 The columns show the current branch, the state (`✓ clean`, `1 modified 1 deleted 1 new ↑2`, `↓2`), the last commit message, author, origin URL and the working folder. The state of all repositories is read in the background, several at once, so the folder opens immediately and the columns fill in within a second or two.
 
+### Push all and Search (rows of the root)
+
+**Push all** runs `git push` in every repository that has commits the server does not have yet (in a filter folder: only that folder's repositories; the Archive group is skipped). It first shows the list with the number of commits and asks; then a small window shows the progress (with **Cancel**), and one summary says what was pushed and what failed and why. Only a plain `git push` of the branch that has an upstream: no `--force`, no merge, nothing is created or deleted on the server. A repository the server refuses (usually it needs a pull first) stays as it was.
+
+**Search repositories** (Enter) asks for a phrase and looks for it in all repositories of the list at once (about three seconds for ninety repositories): in the **name**, in the **commit messages** of all branches, in the **file names** and, unless `SearchContents=0`, in the **contents** of the tracked files (`git grep`). Case does not matter. The result is the folder **Search results** in the root: the same repositories as everywhere, with the same icons, columns and folders, and the *Status* column says where the phrase was found (*found: commit, contents*). Searching again replaces the result. The Archive is searched too. *Update all* and *Push all* work inside that folder as in any filter folder.
+
 ### Local: filters and Update all
 
 Besides the repositories, **Local** has four filter folders, each listing only the repositories that match (they open like any other repository, with the same icons and columns):
@@ -89,7 +97,7 @@ Besides the repositories, **Local** has four filter folders, each listing only t
 | **↑ To push** | commits not pushed yet |
 | **↓ To pull** | new commits on the server |
 
-**Update all...** (in Local and in every filter folder; it works on the repositories of that folder, so *To pull* updates just those) asks once, then in the background (a small window shows the progress, with **Cancel**) runs `git fetch --prune` for each repository and, only where it is safe, `git pull --ff-only`: the working folder is clean, you have nothing to push, and the server has new commits. At the end one message lists what was pulled, what has new commits but needs you (changes or commits of your own) and the errors. Nothing is merged, deleted or overwritten; press **Ctrl+R** to see the new states.
+**Update all** (in Local and in every filter folder; it works on the repositories of that folder, so *To pull* updates just those) asks once, then in the background (a small window shows the progress, with **Cancel**) runs `git fetch --prune` for each repository and, only where it is safe, `git pull --ff-only`: the working folder is clean, you have nothing to push, and the server has new commits. At the end one message lists what was pulled, what has new commits but needs you (changes or commits of your own) and the errors. Nothing is merged, deleted or overwritten; press **Ctrl+R** to see the new states.
 
 ### Groups
 
@@ -110,7 +118,7 @@ A group named **Archive** (**Архів**, **Архив**) is for repositories y
 
 The first row is the **summary**: `↑2 ↓23  origin∕dev` (two commits not pushed, 23 on the server) or `in sync  origin∕dev`. F3 shows which commits are on each side and when the server was asked last. There is no row when the branch has no upstream.
 
-**AutoFetch=15** (minutes, default 0 = off) lets the plugin run a quiet `git fetch --prune` in the background, when the root or a repository is opened, for the repositories not fetched for that long (at most 4 at the same time, never asks for a password). The arrows `↓` then are right without Update all...; a panel shows them after the next Ctrl+R or re-entering the folder.
+**AutoFetch=15** (minutes, default 0 = off) lets the plugin run a quiet `git fetch --prune` in the background, when the root or a repository is opened, for the repositories not fetched for that long (at most 4 at the same time, never asks for a password). The arrows `↓` then are right without Update all; a panel shows them after the next Ctrl+R or re-entering the folder.
 
 | Item | What it is |
 |---|---|
@@ -118,11 +126,14 @@ The first row is the **summary**: `↑2 ↓23  origin∕dev` (two commits not pu
 | **Branches** | local and remote branches |
 | **Tags** | all tags |
 | **Releases** | the GitHub releases (only for repositories whose `origin` is on GitHub) |
+| **Pull requests** | the open pull requests of the GitHub repository (first 300 together with the issues); F3 shows title, author, labels, dates and the text, Enter opens the page in the browser |
+| **Issues** | the open issues, the same way |
 | **Commits** | the last 300 commits of the current branch |
+| **Stashes** | `git stash` entries (shown only when there are any): F3 = what the stash holds (`git stash show -p`), **Enter** = restore it into the working folder (`git stash apply`, asked first; the entry stays), **Del** = drop the entry (Total Commander asks first) |
 | **Changes** | uncommitted files (shown only when there are any) |
 | **→ Working folder** | Enter jumps to the real folder of the repository |
 | **→ Repository on GitHub** | Enter opens the repository page on GitHub in the browser (only when `origin` is on GitHub) |
-| **Commit and Push...** | Enter opens the [commit window](#commit-and-push-window); F3 shows `git status` |
+| **Commit and Push** | Enter opens the [commit window](#commit-and-push-window); F3 shows `git status` |
 | **Overview** | F3 or Enter: the [overview](#overview) of this repository |
 
 ### ☁ GitHub: your repositories
@@ -130,9 +141,9 @@ The first row is the **summary**: `↑2 ↓23  origin∕dev` (two commits not pu
 The repositories that are on GitHub but not on this PC are in the same root list, marked **☁ not cloned** in the Status column (`GitHubFolder=0` hides them). The list comes from the GitHub API (the list comes from the GitHub API with your `gh auth login` or `Token=`; without a login set `GitHubUser=` and you see the public ones).
 
 - Columns: *Branch* = the main language, *Status* = `★ stars  public / private  fork  archived  ✓ cloned`, *Subject* = the description, date = the last push. Repositories that already exist in your folders are marked `✓ cloned`.
-- Inside a repository, **without cloning it**: **README.md**, **Branches** and **Tags** (Enter opens the files of that branch or tag, F3 views a file, F5 copies it out), **Releases** (assets, notes, source zip), **Commits** (F3 shows the commit as a patch, F5 saves it), **→ Repository on GitHub**, **→ Working folder** (when it is cloned) and **Clone...**. All of it comes from the GitHub API (one request per folder, kept for 5 minutes); private repositories need the login.
-- **Clone...** asks for confirmation, then runs `git clone` in a console window into the first folder of `Roots=` (or `CloneTo=`) and takes the panel to the new folder. If the folder is already there it only goes to it.
-- **F5 on Clone...** clones into the folder of the other panel (after the same confirmation; the panel stays where it is).
+- Inside a repository, **without cloning it**: **README.md**, **Branches** and **Tags** (Enter opens the files of that branch or tag, F3 views a file, F5 copies it out), **Releases** (assets, notes, source zip), **Commits** (F3 shows the commit as a patch, F5 saves it), **→ Repository on GitHub**, **→ Working folder** (when it is cloned) and **Clone**. All of it comes from the GitHub API (one request per folder, kept for 5 minutes); private repositories need the login.
+- **Clone** asks for confirmation, then runs `git clone` in a console window into the first folder of `Roots=` (or `CloneTo=`) and takes the panel to the new folder. If the folder is already there it only goes to it.
+- **F5 on Clone** clones into the folder of the other panel (after the same confirmation; the panel stays where it is).
 - Without a login the folder holds one file that says why (not signed in, token rejected, rate limit, no network) and what to do (F3 shows it): install the [GitHub CLI](https://cli.github.com/) and run `gh auth login`, or set `GitHubUser=` (public repositories only, 60 requests an hour) or `Token=` in the ini. Local repositories never need a login.
 - The list is kept for 5 minutes; **Ctrl+R** asks again. `HideForks=1`, `HideArchived=1`, `GitHubFolder=0` tune or remove it. By default only your own repositories are listed; `GitHubAffiliation=owner,collaborator,organization_member` adds the ones of your organisations and those you collaborate on (shown as `name (owner)`).
 
@@ -164,7 +175,7 @@ The repositories that are on GitHub but not on this PC are in the same root list
 
 ![The Commit and Push window, dark theme](screenshots/4-commit-dark.png)
 
-Enter on **Commit and Push...** (or on a file in **Changes**) opens a window in the colours of Total Commander (light or dark):
+Enter on **Commit and Push** (or on a file in **Changes**) opens a window in the colours of Total Commander (light or dark):
 
 - **Left:** the changed files with a check box. **Checked = in the next commit** (`git add`), unchecked = not (`git restore --staged`). Click the box, press Space or double-click.
 - **Right:** the coloured diff of the selected file.
@@ -193,7 +204,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-3.2.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.0.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -229,8 +240,11 @@ The plugin offers these fields to Total Commander (*Configuration › Options �
 | **Remote** | origin URL | | | | release page / download URL |
 | **Path** | working folder | | | | |
 | **Downloads** | | | | | download count (sum for a release, per file inside it) |
+| **IdleDays** | days since the last commit (a number: sort by it to find what you no longer touch) | | | | |
 
-To see the download counts, add a column with `[=<fs>.Downloads]` to the plugin's column set (it is empty outside the *Releases* folder).
+To see the download counts, add a column with `[=<fs>.Downloads]` to the plugin's column set (it is empty outside the *Releases* folder). For the days without a commit add `[=<fs>.IdleDays]`; it works for repositories on this PC and for those only on GitHub (days since the last push), and the number sorts, so *Archive* candidates come to the top.
+
+In **Pull requests** and **Issues** the *Status* column holds the labels, *Subject* the title, *Author* who opened it, *Remote* the page.
 
 The plugin also suggests a default column set (Branch, Status, Last commit, Size, Date); `DefaultColumns=0` in the ini turns that off.
 
@@ -245,7 +259,11 @@ The plugin also suggests a default column set (Branch, Status, Last commit, Size
 | Releases | **Ctrl+R** | ask GitHub again |
 | a file in a branch, tag, release | **F3 / F5** | view / copy out |
 | README.md | **Enter / F3** | the README in Lister |
-| Local, filter folders | **Enter** on *Update all...* | fetch and safe pull for the repositories of that folder |
+| Local, filter folders | **Enter** on *Update all* | fetch and safe pull for the repositories of that folder |
+| root, filter folders | **Enter** on *Push all* | `git push` for the repositories with unsent commits (asked first) |
+| root | **Enter** on *Search repositories* | ask a phrase, search all repositories, go to *Search results* |
+| Stashes | **Enter / F3 / Del** | restore (`stash apply`) / what it holds / drop |
+| Pull requests, Issues | **Enter / F3** | the page in the browser / the text |
 | ☁ GitHub | **Ctrl+R** | ask GitHub for the list again |
 | Commits, Changes | **Enter / F3** | patch / diff in Lister (Enter on a change opens the commit window) |
 | commit window | **Ctrl+Enter**, **F5**, **Esc** | commit, refresh, close |
@@ -284,6 +302,10 @@ WorkFolderOtherPanel=0
 Threads=0
 ; "Overview" in the root and in every repository, 0 = no
 Overview=1
+; the row "Search repositories" also looks inside the files (git grep); 0 = names, commit messages and file names only
+SearchContents=1
+; folders "Pull requests" and "Issues" (open ones, from GitHub) in a repository with a GitHub origin; 0 = no
+Issues=1
 ; "☁ GitHub" folder; the user name when there is no login; hide forks / archived; where Clone puts repositories (empty = first of Roots)
 AutoFetch=0
 GitHubFolder=1
@@ -329,11 +351,24 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - Releases are GitHub only (no GitLab / Gitea yet).
 - A repository nested inside another repository is not found by the scan; add it to `Repos=`.
 - **☁ GitHub** lists your own repositories unless `GitHubAffiliation=` says more. A repository that is not cloned shows no *Changes*, and large files come through the API one by one (a whole folder is better cloned).
+- Pull requests and Issues show the open ones only (the first 300 together); a repository with Issues switched off shows one row that says so. Stashes can be restored and dropped, not created: the plugin makes them itself only when you switch a branch with changes.
+- Search looks in the repositories of the list on this PC (the ones only on GitHub are not searched); a very large repository makes it slower.
 - Commits shows the current branch only; the files of other branches are in **Branches**.
 - Total Commander shows `∕` (U+2215) instead of `/` in branch and path names, and `꞉` instead of `:`.
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 4.0 (2026-12-11)
+- **Push all** (a row of the root and of every filter folder): `git push` for every repository with commits the server does not have yet. A list with the number of commits and a question first, a progress window with Cancel, one summary with what was pushed and what failed and why. Only a plain push of a branch with an upstream, no `--force`, no merge; the Archive is skipped; a refused repository stays as it was.
+- **Search repositories** (a row of the root): a phrase is looked for in all repositories at once in their names, commit messages (all branches), file names and file contents (`git grep`, `SearchContents=0` turns the contents off). The result is the folder **Search results** in the root with the very same repositories; the *Status* column says where it was found (*found: commit, contents*). A progress window with Cancel; the Archive is searched too.
+- **Stashes** inside a repository (only when it has any): F3 shows what a stash holds, Enter restores it (`git stash apply`, asked first, the entry stays), Del drops the entry. An entry is found by its hash, so a shifted position can never drop another one.
+- **Pull requests** and **Issues** inside a repository (local with a GitHub origin and GitHub-only ones): the open ones, F3 = title, author, labels, dates and the text, Enter = the page in the browser; columns *Status* (labels), *Subject*, *Author*, *Remote*. One request for both, cached; a repository with Issues switched off, no access or no network shows one row that says so, not an error. `Issues=0` hides both folders.
+- **IdleDays** column: days since the last commit, a number that sorts, for repositories on the PC and GitHub-only ones; find what you no longer touch and move it to the Archive group.
+- **A clone stays in its group**: a repository that was in a group while it only lived on GitHub is put into the same group after *Clone*.
+- **Update repository** says what it did (N commits pulled / already up to date / not pulled and why) instead of staying silent; **Update all** and **Push all** refresh the panel when they finish.
+- **No dots in the names of the action rows** (*Update all*, *Clone*, *Open by link*, *Commit and Push*): the trailing `...` crowded the Type column.
+- Five new icons (Push all, Search, Stashes, Pull requests, Issues); two new settings in the window (*SearchContents*, *Issues*).
 
 ### 3.3 (2026-12-10)
 - **Groups: your own folders in the root.** A long list can be sorted into groups (for example *Textbooks*, *Plugins*, *Archive*). Create one with **F7** in the root, move repositories into it with **F6 / F5 or by dragging** them onto the group folder (or from a group back to the root), rename a group with **F6 / Shift+F6**, and dissolve it with **Del**: its repositories simply return to the root, nothing is deleted, neither on disk nor on GitHub (Total Commander asks "delete the folder?" once, that is its own question). In an empty group, **Enter** on the row *Group is empty* removes the group too.
@@ -344,6 +379,7 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
   - The group **Archive** (**Архів**, **Архив**) is meant for repositories you no longer touch: they are not asked for their state in the background, not fetched by `AutoFetch=`, skipped by *Update all* and left out of the filter folders. Open one and everything works as before.
   - F5 / F6 on a whole repository only puts it into the group: nothing is copied or walked through (before, Total Commander would have walked the repository folder by folder, for a GitHub-only one through the API), and a refusal is shown once, not once per subfolder.
 - **"Update repository" says what it did**: it used to be silent when all went well. Now a short box tells the result: *Updated: N commit(s) pulled*, *Already up to date*, or *N new commit(s) on the server, not pulled automatically* with the reason (unpushed commits or uncommitted changes), or that the branch has no upstream. An error is shown as before.
+- **No dots in the names of the action rows**: *Update all*, *Clone*, *Open by link* and *Commit and Push* lose the trailing `...`, which crowded the Type column.
 - **The hint is where you look for it**: the keys are in the README (*Groups* and *Keys*) and on the first tab of the settings window.
 - **Smooth dialog icons**: the round `?` / `!` / `i` badge of the plugin's own dialogs is drawn with GDI+ (anti-aliased) instead of a jagged GDI circle (the old drawing remains the fallback).
 - **Debug log** (`Debug=1`): it now also records the quick calls (status info, delete, remove folder, move, make folder), and it no longer changes the error code that Total Commander reads after a call; with the log switched on Del on a group used to be silently ignored because of that.

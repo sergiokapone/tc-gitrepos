@@ -1,4 +1,4 @@
-GitRepos 3.3 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 4.0 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-3.3.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-4.0.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-3.3.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-4.0.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
@@ -21,7 +21,8 @@ THE ROOT
     Other places: Roots= (several folders) and Repos= (single repositories) in GitRepos.ini.
   - Icons: clean / uncommitted changes / commits not pushed.
   - Columns: Branch, Status ("clean", "2 modified 1 new", up/down arrows = to push/pull),
-    Commit, Subject (last commit), Author, Remote (origin URL), Path.
+    Commit, Subject (last commit), Author, Remote (origin URL), Path, Downloads,
+    IdleDays (days since the last commit, a number: sort by it to find what you no longer touch).
   - States are read in the background, several repositories at once.
 
 GROUPS (in the root)
@@ -32,9 +33,17 @@ GROUPS (in the root)
   - The group "Archive" (Архів, Архив): its repositories are not read in the background, not fetched,
     skipped by "Update all" and left out of the filter folders.
 
+PUSH ALL AND SEARCH (rows of the root)
+  - "Push all": git push for every repository with commits the server does not have yet (asked first, with the
+    list; a progress window; one summary). Plain push of a branch with an upstream, no --force, no merge.
+    In a filter folder only its repositories; the Archive is skipped. A refused repository stays as it was.
+  - "Search repositories": a phrase is searched in all repositories: name, commit messages (all branches),
+    file names and file contents (git grep; SearchContents=0 = not the contents). The result is the folder
+    "Search results" in the root (the same repositories); the Status column says where it was found.
+
 FILTERS AND UPDATE ALL (in "Local")
   - Folders "Need attention", "With changes", "To push", "To pull" list only the matching repositories.
-  - "Update all..." (in Local and in every filter folder): git fetch --prune for each repository of
+  - "Update all" (in Local and in every filter folder): git fetch --prune for each repository of
     that folder and, only where safe (clean working folder, nothing to push, new commits on the
     server), git pull --ff-only. One summary at the end. Nothing is merged, deleted or overwritten.
 
@@ -45,7 +54,7 @@ GITHUB (repositories only on GitHub are in the root list)
     a Token= or GitHubUser= in GitRepos.ini). Columns: language, stars, private/public, cloned.
   - Inside (no clone needed): README.md, Branches and Tags (files, F3/F5), Releases, Commits
     (F3 = the patch), the page on GitHub, the working folder (when cloned) and
-    "Clone...": asks, runs git clone into the first folder of Roots= and goes there.
+    "Clone": asks, runs git clone into the first folder of Roots= and goes there.
   - Ctrl+R asks GitHub again.
 
 INSIDE A REPOSITORY
@@ -53,12 +62,16 @@ INSIDE A REPOSITORY
   Branches        local and remote branches; current one marked; ahead/behind; Enter = its files
   Tags            all tags; Enter = the files of that tag (nothing is checked out)
   Releases        GitHub releases: assets (F5 downloads), "Release notes.md", "Source code.zip"
+  Pull requests   open pull requests (GitHub origin); F3 = the text, Enter = the page in the browser
+  Issues          open issues, the same way (Issues=0 in the ini hides both folders)
   Commits         the last 300 commits; Enter/F3 = the patch, F5 = save as .patch
+  Stashes         git stash entries (only when there are any); F3 = what it holds, Enter = restore
+                  (git stash apply, the entry stays), Del = drop the entry
   Changes         uncommitted files; F3 = the diff, Enter = the commit window
   Settings row     Enter opens the settings window (check boxes, fields); the same keys are in GitRepos.ini
   -> Working folder        Enter goes to the real folder (WorkFolderOtherPanel=1 in the ini: in the other panel)
   -> Repository on GitHub  Enter opens the repository page on GitHub (origin on GitHub only)
-  Commit and Push...       Enter opens the commit window; F3 = git status
+  Commit and Push       Enter opens the commit window; F3 = git status
   (i) Overview             F3/Enter: state, history, activity per week, authors, file types,
                            most changed files, recent commits (the root has one for all
                            repositories: which need attention, all by last commit)
