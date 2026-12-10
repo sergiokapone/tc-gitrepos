@@ -16,7 +16,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **4.0**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **4.1**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -53,10 +53,10 @@ Freeware. Version **4.0**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-4.0.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-4.1.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-4.0.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-4.1.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -79,6 +79,10 @@ The icon tells the state before you read anything:
 | ![](screenshots/icons/repo_ahead.png) | commits not pushed yet |
 
 The columns show the current branch, the state (`✓ clean`, `1 modified 1 deleted 1 new ↑2`, `↓2`), the last commit message, author, origin URL and the working folder. The state of all repositories is read in the background, several at once, so the folder opens immediately and the columns fill in within a second or two.
+
+### Open issues (a folder of the root)
+
+So that an issue somebody opened on your repository is not missed, the root has the folder **Open issues**. It lists the repositories (on this PC and the ones only on GitHub, groups do not matter) that have open **issues**, and the *Status* column says how many: `● 2 issues` (`● 1 issue  + 2 PR` when pull requests are open too; pull requests of bots are not counted as issues). Enter on a repository there opens it like anywhere else; its **Issues** folder has the issues, F3 shows the text, Enter opens the page in the browser. The folder is read from GitHub when you open it (the list of your repositories already says which ones have anything open, so only those are asked); **Ctrl+R** in it asks GitHub again. Closed or all-quiet repositories are not listed, and when nothing is open the folder says so. It needs the same GitHub access as the list of your repositories (`gh auth login`, `Token=` or `GitHubUser=`).
 
 ### Push all and Search (rows of the root)
 
@@ -204,7 +208,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.0.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.1.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -358,6 +362,9 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 4.1 (2026-12-11)
+- **Open issues**: a folder of the root that gathers the repositories with open issues, so a new issue is not missed. The *Status* column says how many (`● 2 issues`, `● 1 issue  + 2 PR`); pull requests of bots are not counted as issues. Works for repositories on this PC and the ones only on GitHub; only the repositories that the GitHub list says have something open are asked, and Ctrl+R in the folder asks again. It has an icon of its own.
 
 ### 4.0 (2026-12-11)
 - **Push all** (a row of the root and of every filter folder): `git push` for every repository with commits the server does not have yet. A list with the number of commits and a question first, a progress window with Cancel, one summary with what was pushed and what failed and why. Only a plain push of a branch with an upstream, no `--force`, no merge; the Archive is skipped; a refused repository stays as it was.

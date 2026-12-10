@@ -1,4 +1,4 @@
-GitRepos 4.0 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 4.1 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-4.0.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-4.1.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-4.0.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-4.1.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
@@ -32,6 +32,11 @@ GROUPS (in the root)
   - Kept in GitRepos.groups.txt next to the plugin: [Group], then one repository per line.
   - The group "Archive" (Архів, Архив): its repositories are not read in the background, not fetched,
     skipped by "Update all" and left out of the filter folders.
+
+OPEN ISSUES (a folder of the root)
+  - Lists the repositories (on this PC and only on GitHub) that have open issues, so that a new one is not
+    missed. Status: "2 issues" (and "+ 1 PR"; pull requests of bots are not issues). Ctrl+R asks GitHub again.
+    Needs the GitHub access of the repository list (gh auth login, Token= or GitHubUser=).
 
 PUSH ALL AND SEARCH (rows of the root)
   - "Push all": git push for every repository with commits the server does not have yet (asked first, with the
