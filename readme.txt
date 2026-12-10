@@ -1,4 +1,4 @@
-GitRepos 3.2 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 3.3 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-3.2.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-3.3.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-3.2.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-3.3.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
@@ -23,6 +23,14 @@ THE ROOT
   - Columns: Branch, Status ("clean", "2 modified 1 new", up/down arrows = to push/pull),
     Commit, Subject (last commit), Author, Remote (origin URL), Path.
   - States are read in the background, several repositories at once.
+
+GROUPS (in the root)
+  - F7 in the root: a new group (a folder of your own). F6 (or drag) on a repository: move it into a group
+    or back to the root. F6 / Shift+F6 on a group: rename. Del on a group: dissolve it (the repositories
+    return to the root; nothing is deleted on disk or on GitHub). One level, one group per repository.
+  - Kept in GitRepos.groups.txt next to the plugin: [Group], then one repository per line.
+  - The group "Archive" (Архів, Архив): its repositories are not read in the background, not fetched,
+    skipped by "Update all" and left out of the filter folders.
 
 FILTERS AND UPDATE ALL (in "Local")
   - Folders "Need attention", "With changes", "To push", "To pull" list only the matching repositories.
@@ -82,6 +90,7 @@ KEYS
               without GitHub: go to the working folder
   Ctrl+R      root: look for repositories again; a repository: re-read it; Releases: ask GitHub again
   F3 / F5     view / copy out files of branches, tags and releases
+  F7 / F6 / Del   root: new group / move a repository into a group, rename a group / dissolve a group
 
 SETTINGS  (copy GitRepos.ini.example to GitRepos.ini next to the plugin; all keys optional)
   Roots, Depth, Repos,

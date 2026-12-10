@@ -28,6 +28,7 @@ Freeware. Version **3.2**. [Download](https://github.com/sergiokapone/tc-gitrepo
 - [What you see](#what-you-see)
   - [The root: all repositories](#the-root-all-repositories)
   - [Local: filters and Update all](#local-filters-and-update-all)
+  - [Groups](#groups)
   - [Inside a repository](#inside-a-repository)
   - [☁ GitHub: your repositories](#-github-your-repositories)
   - [Branches and tags](#branches-and-tags)
@@ -89,6 +90,21 @@ Besides the repositories, **Local** has four filter folders, each listing only t
 | **↓ To pull** | new commits on the server |
 
 **Update all...** (in Local and in every filter folder; it works on the repositories of that folder, so *To pull* updates just those) asks once, then in the background (a small window shows the progress, with **Cancel**) runs `git fetch --prune` for each repository and, only where it is safe, `git pull --ff-only`: the working folder is clean, you have nothing to push, and the server has new commits. At the end one message lists what was pulled, what has new commits but needs you (changes or commits of your own) and the errors. Nothing is merged, deleted or overwritten; press **Ctrl+R** to see the new states.
+
+### Groups
+
+A long list can be sorted into **groups**: folders of your own in the root, each holding the repositories you put into it (local ones and those that are only on GitHub). A repository is in one group at most; groups do not nest.
+
+| Key | Action |
+|---|---|
+| **F7** in the root | new group |
+| **F6** (or drag) on a repository | move it into a group (target: the group folder in the other panel) or back to the root |
+| **F6 / Shift+F6** on a group | rename the group |
+| **Del** on a group | dissolve it: its repositories return to the root. Nothing is deleted, neither on disk nor on GitHub |
+
+The group row shows how many repositories it holds. **Local** and the filter folders still list everything flat. The groups are kept in `GitRepos.groups.txt` next to the plugin (`[Group]`, then one repository per line; it can be edited by hand).
+
+A group named **Archive** (**Архів**, **Архив**) is for repositories you no longer touch: they are not asked for their state in the background, not fetched by *AutoFetch*, skipped by *Update all* and left out of the filter folders. Open one and everything works as before.
 
 ### Inside a repository
 
@@ -224,6 +240,7 @@ The plugin also suggests a default column set (Branch, Status, Last commit, Size
 |---|---|---|
 | anywhere | **Alt+Enter** | open the item on GitHub (repository, branch, file, commit, release); for repositories without GitHub: go to the working folder |
 | root | **Ctrl+R** | look for repositories again and re-read all states |
+| root | **F7**, **F6**, **Del** | new group; move a repository into a group / rename a group; dissolve a group |
 | a repository folder | **Ctrl+R** | re-read this repository |
 | Releases | **Ctrl+R** | ask GitHub again |
 | a file in a branch, tag, release | **F3 / F5** | view / copy out |
@@ -317,6 +334,19 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 3.3 (2026-12-10)
+- **Groups: your own folders in the root.** A long list can be sorted into groups (for example *Textbooks*, *Plugins*, *Archive*). Create one with **F7** in the root, move repositories into it with **F6 / F5 or by dragging** them onto the group folder (or from a group back to the root), rename a group with **F6 / Shift+F6**, and dissolve it with **Del**: its repositories simply return to the root, nothing is deleted, neither on disk nor on GitHub (Total Commander asks "delete the folder?" once, that is its own question). In an empty group, **Enter** on the row *Group is empty* removes the group too.
+  - A group holds local repositories and those that are only on GitHub; one level, one group per repository (groups do not nest). The group row shows how many repositories it holds in the *Status* column and has an icon of its own. The repositories inside work exactly as before (branches, releases, commits, Commit and Push, columns, icons).
+  - The root lists the groups and the repositories that are in no group. **Local** and the four filter folders still list everything flat.
+  - The groups are kept in `GitRepos.groups.txt` next to the plugin: `[Group]` and below it one repository per line, UTF-8; it can be edited by hand and is re-read when it changes.
+  - A name that cannot be a group (empty, with `\ / : * ? " < > | [ ]`, or the name of a repository or a service row, which the group would hide) is refused with a message that says why.
+  - The group **Archive** (**Архів**, **Архив**) is meant for repositories you no longer touch: they are not asked for their state in the background, not fetched by `AutoFetch=`, skipped by *Update all* and left out of the filter folders. Open one and everything works as before.
+  - F5 / F6 on a whole repository only puts it into the group: nothing is copied or walked through (before, Total Commander would have walked the repository folder by folder, for a GitHub-only one through the API), and a refusal is shown once, not once per subfolder.
+- **The hint is where you look for it**: the keys are in the README (*Groups* and *Keys*) and on the first tab of the settings window.
+- **Smooth dialog icons**: the round `?` / `!` / `i` badge of the plugin's own dialogs is drawn with GDI+ (anti-aliased) instead of a jagged GDI circle (the old drawing remains the fallback).
+- **Debug log** (`Debug=1`): it now also records the quick calls (status info, delete, remove folder, move, make folder), and it no longer changes the error code that Total Commander reads after a call; with the log switched on Del on a group used to be silently ignored because of that.
+- The ANSI variants of the calls (`FsStatusInfo`, `FsDeleteFile`, `FsRemoveDir`) are exported as well, next to the Unicode ones.
 
 ### 3.2 (2026-12-06)
 - **Amend / undo** in the Commit and Push window: add forgotten files to the last commit and/or change its message (`git commit --amend`), or, with nothing to add, **undo the last commit** (`git reset --soft`: the files return to the list of changes, the message to the field). Only while the commit is not pushed, asked first; the old commit stays in `git reflog`.
