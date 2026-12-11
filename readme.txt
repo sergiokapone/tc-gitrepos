@@ -1,4 +1,4 @@
-GitRepos 4.3 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 4.4 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-4.3.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-4.4.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-4.3.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-4.4.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
@@ -135,7 +135,7 @@ KEYS
 
 SETTINGS  (copy GitRepos.ini.example to GitRepos.ini next to the plugin; all keys optional)
   Roots, Depth, Repos,
-  Git, Token, UseGhToken, Commits, Releases, SourceZip, DefaultColumns, Threads, Overview, Theme,
+  Git, Token, UseGhToken, Commits, Releases, SourceZip, DefaultColumns, Threads, Overview, Groups, Filters, Theme,
   Language; [View] LineNumbers, Wrap, FontSize for the patch viewer (its ini is the one next to
   GitRepos.wlx64).
   Every key is explained in GitRepos.ini.example.
