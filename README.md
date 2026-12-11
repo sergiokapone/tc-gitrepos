@@ -16,7 +16,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **4.1**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **4.2**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -29,6 +29,7 @@ Freeware. Version **4.1**. [Download](https://github.com/sergiokapone/tc-gitrepo
 - [Installation](#installation)
 - [What you see](#what-you-see)
   - [The root: all repositories](#the-root-all-repositories)
+  - [New repository (a row of the root)](#new-repository-a-row-of-the-root)
   - [Local: filters and Update all](#local-filters-and-update-all)
   - [Groups](#groups)
   - [Inside a repository](#inside-a-repository)
@@ -53,10 +54,10 @@ Freeware. Version **4.1**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-4.1.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-4.2.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-4.1.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-4.2.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -91,6 +92,19 @@ So that an issue somebody opened on your repository is not missed, the root has 
 **Push all** runs `git push` in every repository that has commits the server does not have yet (in a filter folder: only that folder's repositories; the Archive group is skipped). It first shows the list with the number of commits and asks; then a small window shows the progress (with **Cancel**), and one summary says what was pushed and what failed and why. Only a plain `git push` of the branch that has an upstream: no `--force`, no merge, nothing is created or deleted on the server. A repository the server refuses (usually it needs a pull first) stays as it was.
 
 **Search repositories** (Enter) asks for a phrase and looks for it in all repositories of the list at once (about three seconds for ninety repositories): in the **name**, in the **commit messages** of all branches, in the **file names** and, unless `SearchContents=0`, in the **contents** of the tracked files (`git grep`). Case does not matter. The result is the folder **Search results** in the root: the same repositories as everywhere, with the same icons, columns and folders, and the *Status* column says where the phrase was found (*found: commit, contents*). Searching again replaces the result. The Archive is searched too. *Update all* and *Push all* work inside that folder as in any filter folder.
+
+### New repository (a row of the root)
+
+The row **New repository** makes a repository from a folder, or from a folder that does not exist yet, and puts it on GitHub, so you do not need a script for it. Enter opens a window:
+
+- **Folder**: a full path. Type it, press **Browse...** (the Windows folder window, with a "Make New Folder" button), or press **Other panel** to take the folder that the other Total Commander panel shows (it must be an ordinary disk folder). A folder that does not exist is created. The name on GitHub follows the last part of the path until you type your own.
+- **Visibility** (private by default), **Description**, the **Group** of the new repository in your list, and **Create**: *On GitHub and on this PC* or *Only on this PC* (just `git init` and the first commit).
+
+Before anything happens you are asked once, and told how many files go into the first commit (what `.gitignore` leaves out is not counted), with a **warning for big files** (50 MB and more; GitHub refuses over 100 MB) and for **what looks like secrets** (`.env`, private keys, `.pem`, `.key`, `credentials.json`...). Then: `git init` (branch `main`), the first commit (an empty folder gets a `README.md`), the repository on GitHub through the API (`gh` is **not** needed: the GitHub CLI login, `Token=` with the `repo` right, or the same token as for the repository list is used), `git remote add origin`, and `git push -u origin` in a window of its own (a git login window appears as usual). The repository then appears in the list and in the chosen group; a folder outside `Roots` is added to `Repos=` in the ini. `NewRepoSsh=1` makes the origin the SSH link instead of HTTPS.
+
+Safe to repeat: a folder that already is a repository keeps its commits (only the origin is added and pushed), and one that already has an **origin** is left alone. Nothing is deleted or overwritten; if GitHub refuses (the name is taken, no right), everything is already prepared locally and you are told why.
+
+**A button in Total Commander** (optional; the window above already has *Other panel*). Edit a button of the button bar: *Command* `rundll32.exe`, *Parameters* `"D:\Programs\TotalCmd\PlugIns\WFX\GitRepos\GitRepos.wfx64",GitReposNewRepo "%T"` (use your own folder; `%T` = the folder of the other panel, `%P` = of this one, `"%P%N"` = the folder under the cursor). The window opens with that folder. For 32-bit Total Commander use `GitRepos.wfx` and `C:\Windows\SysWOW64\rundll32.exe`.
 
 ### Local: filters and Update all
 
@@ -210,7 +224,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.1.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.2.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -312,6 +326,8 @@ Overview=1
 SearchContents=1
 ; folders "Pull requests" and "Issues" (open ones, from GitHub) in a repository with a GitHub origin; 0 = no
 Issues=1
+; the row "New repository": the origin of a new repository is the SSH link (git@github.com:...), 0 = the HTTPS link
+NewRepoSsh=0
 ; "☁ GitHub" folder; the user name when there is no login; hide forks / archived; where Clone puts repositories (empty = first of Roots)
 AutoFetch=0
 GitHubFolder=1
@@ -364,6 +380,10 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 4.2 (2026-12-11)
+- **New repository** (a row of the root): publish a folder, or a folder that does not exist yet, as a repository: a window with the folder (Browse..., or **Other panel** = the folder of the other Total Commander panel), the name, visibility, description and group; then `git init`, the first commit, the repository on GitHub through the API (no `gh` needed), `git remote add origin` and `git push -u origin`. Before it you see how many files go into the commit, with a warning for big files and for what looks like secrets. A folder with an origin is left alone; nothing is deleted. Also from a button of Total Commander (`rundll32`, see the README). New setting `NewRepoSsh`.
+- The Open issues folder lists only your own repositories (not the ones opened by link), asks GitHub for all of them at once (about three times faster), and all GitHub calls share one connection (the proxy is detected once).
 
 ### 4.1 (2026-12-11)
 - **Open issues**: a folder of the root that gathers the repositories with open issues, so a new issue is not missed. The *Status* column says how many (`● 2 issues`, `● 1 issue  + 2 PR`); pull requests of bots are not counted as issues. Works for repositories on this PC and the ones only on GitHub; only the repositories that the GitHub list says have something open are asked, and Ctrl+R in the folder asks again. It has an icon of its own.

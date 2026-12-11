@@ -1,4 +1,4 @@
-GitRepos 4.1 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 4.2 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-4.1.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-4.2.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-4.1.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-4.2.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
@@ -37,6 +37,17 @@ GROUPS (in the root)
   - Kept in GitRepos.groups.txt next to the plugin: [Group], then one repository per line.
   - The group "Archive" (Архів, Архив): its repositories are not read in the background, not fetched,
     skipped by "Update all" and left out of the filter folders.
+
+NEW REPOSITORY (a row of the root)
+  - Enter opens a window: the folder (type it, "Browse..." or "Other panel" = the folder of the other
+    Total Commander panel; a folder that does not exist is created), the name on GitHub, visibility,
+    description, group, and "On GitHub and on this PC" / "Only on this PC".
+  - You are told how many files go into the first commit, with a warning for files over 50 MB and for what
+    looks like secrets (.env, keys). Then: git init, the first commit (an empty folder gets a README.md), the
+    repository on GitHub through the API (gh is not needed; a login, Token= with the repo right), git remote
+    add origin and git push -u origin. A folder that already has an origin is left alone; nothing is deleted.
+  - A button of Total Commander (optional): Command rundll32.exe, Parameters
+    "<TC folder>\PlugIns\WFX\GitRepos\GitRepos.wfx64",GitReposNewRepo "%T"   (see the README).
 
 OPEN ISSUES (a folder of the root)
   - Lists the repositories (on this PC and only on GitHub) that have open issues, so that a new one is not
