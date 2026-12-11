@@ -16,7 +16,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **4.2**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **4.3**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -30,6 +30,7 @@ Freeware. Version **4.2**. [Download](https://github.com/sergiokapone/tc-gitrepo
 - [What you see](#what-you-see)
   - [The root: all repositories](#the-root-all-repositories)
   - [New repository (a row of the root)](#new-repository-a-row-of-the-root)
+  - [Delete a local repository (Del)](#delete-a-local-repository-del)
   - [Local: filters and Update all](#local-filters-and-update-all)
   - [Groups](#groups)
   - [Inside a repository](#inside-a-repository)
@@ -54,10 +55,10 @@ Freeware. Version **4.2**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-4.2.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-4.3.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-4.2.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-4.3.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -105,6 +106,12 @@ Before anything happens you are asked once, and told how many files go into the 
 Safe to repeat: a folder that already is a repository keeps its commits (only the origin is added and pushed), and one that already has an **origin** is left alone. Nothing is deleted or overwritten; if GitHub refuses (the name is taken, no right), everything is already prepared locally and you are told why.
 
 **A button in Total Commander** (optional; the window above already has *Other panel*). Edit a button of the button bar: *Command* `rundll32.exe`, *Parameters* `"D:\Programs\TotalCmd\PlugIns\WFX\GitRepos\GitRepos.wfx64",GitReposNewRepo "%T"` (use your own folder; `%T` = the folder of the other panel, `%P` = of this one, `"%P%N"` = the folder under the cursor). The window opens with that folder. For 32-bit Total Commander use `GitRepos.wfx` and `C:\Windows\SysWOW64\rundll32.exe`.
+
+### Delete a local repository (Del)
+
+**Del** on a local repository (in the root, a group or a filter folder; TC asks its own question first) moves its **folder to the Windows Recycle Bin**, so it can be restored from there. Before that a window says what would be lost, because it exists only on this disk: **changes not committed**, **commits that are on no remote** (all of them when there is no remote), **stashes**, and the **ignored files** (builds, `.env`; they are not in git). When there is anything of the first three, the window is a warning and you must **type the name of the folder** to confirm; a repository that is fully committed and pushed gets a plain question. If git cannot be asked, it is treated as the risky case. The repository leaves the list, its `Repos=` entry and its group; if the shell cannot use the bin (a very big folder) it asks before deleting for good. `DeleteLocal=0` turns the feature off (Del does nothing there).
+
+**The repository on GitHub is never touched.** After the local Del it stays in the list as **☁ not cloned** (with *Clone*). To delete it on GitHub too, use the *Danger Zone* at the bottom of the repository's **Settings** on github.com: GitHub asks for the name and your confirmation there (the plugin deliberately has no button for it; Del on that row only says so).
 
 ### Local: filters and Update all
 
@@ -224,7 +231,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.2.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.3.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -328,6 +335,8 @@ SearchContents=1
 Issues=1
 ; the row "New repository": the origin of a new repository is the SSH link (git@github.com:...), 0 = the HTTPS link
 NewRepoSsh=0
+; Del on a local repository moves its folder to the Recycle Bin after a question that says what would be lost; 0 = Del does nothing there
+DeleteLocal=1
 ; "☁ GitHub" folder; the user name when there is no login; hide forks / archived; where Clone puts repositories (empty = first of Roots)
 AutoFetch=0
 GitHubFolder=1
@@ -380,6 +389,9 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 4.3 (2026-12-11)
+- **Del on a local repository** moves its folder to the Recycle Bin after a question that says what would be lost (changes not committed, commits on no remote, stashes, ignored files); when there is something to lose you type the folder name to confirm. The repository leaves the list, `Repos=` and its group. `DeleteLocal=0` turns it off. The repository on GitHub is never touched.
 
 ### 4.2 (2026-12-11)
 - **New repository** (a row of the root): publish a folder, or a folder that does not exist yet, as a repository: a window with the folder (Browse..., or **Other panel** = the folder of the other Total Commander panel), the name, visibility, description and group; then `git init`, the first commit, the repository on GitHub through the API (no `gh` needed), `git remote add origin` and `git push -u origin`. Before it you see how many files go into the commit, with a warning for big files and for what looks like secrets. A folder with an origin is left alone; nothing is deleted. Also from a button of Total Commander (`rundll32`, see the README). New setting `NewRepoSsh`.

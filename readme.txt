@@ -1,4 +1,4 @@
-GitRepos 4.2 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 4.3 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-4.2.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-4.3.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-4.2.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-4.3.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
@@ -48,6 +48,13 @@ NEW REPOSITORY (a row of the root)
     add origin and git push -u origin. A folder that already has an origin is left alone; nothing is deleted.
   - A button of Total Commander (optional): Command rundll32.exe, Parameters
     "<TC folder>\PlugIns\WFX\GitRepos\GitRepos.wfx64",GitReposNewRepo "%T"   (see the README).
+
+DELETE A LOCAL REPOSITORY (Del)
+  - Del on a local repository moves its folder to the Recycle Bin after a window that says what would be lost:
+    changes not committed, commits on no remote, stashes, ignored files. When there is something to lose you type
+    the name of the folder to confirm. DeleteLocal=0 turns it off.
+  - The repository on GitHub is never touched (delete it in its Settings, Danger Zone, on github.com); Del on its
+    "not cloned" row only says so.
 
 OPEN ISSUES (a folder of the root)
   - Lists the repositories (on this PC and only on GitHub) that have open issues, so that a new one is not
