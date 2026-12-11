@@ -398,6 +398,7 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 
 ### 4.4 (2026-12-11)
 - **`Groups=0`**: no group folders in the root, all repositories in one flat list (like Ctrl+B); the groups stay in `GitRepos.groups.txt` and come back with `Groups=1` (the default). **`Filters=0`** hides the four category folders (Need attention, With changes, To push, To pull). Both are check boxes in the settings window, tab Panel.
+- **No push to somebody else's repository**: a branch that follows a remote of another owner (a fork's `upstream`, for example) counts as "no remote branch": no `↑7 upstream∕main` row, it is not in *To push* or *Push all*, and Push in the commit window goes to your `origin` (`push -u origin HEAD`).
 - **Del on a "not cloned" row** (a repository only on GitHub) now says that there is no local copy and shows a **clickable link** to the repository's Settings on GitHub (Danger Zone); after OK the GitHub list is asked again. The plugin itself never deletes anything on GitHub.
 
 ### 4.3 (2026-12-11)
