@@ -16,7 +16,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **4.4**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **4.4.1**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -55,10 +55,10 @@ Freeware. Version **4.4**. [Download](https://github.com/sergiokapone/tc-gitrepo
 
 ## Installation
 
-1. Download `GitRepos-4.4.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-4.4.1.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-4.4.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-4.4.1.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -92,7 +92,7 @@ So that an issue somebody opened on your repository is not missed, the root has 
 
 **Push all** runs `git push` in every repository that has commits the server does not have yet (in a filter folder: only that folder's repositories; the Archive group is skipped). It first shows the list with the number of commits and asks; then a small window shows the progress (with **Cancel**), and one summary says what was pushed and what failed and why. Only a plain `git push` of the branch that has an upstream: no `--force`, no merge, nothing is created or deleted on the server. A repository the server refuses (usually it needs a pull first) stays as it was.
 
-**Search repositories** (Enter) asks for a phrase and looks for it in all repositories of the list at once (about three seconds for ninety repositories): in the **name**, in the **commit messages** of all branches, in the **file names** and, unless `SearchContents=0`, in the **contents** of the tracked files (`git grep`). Case does not matter. The result is the folder **Search results** in the root: the same repositories as everywhere, with the same icons, columns and folders, and the *Status* column says where the phrase was found (*found: commit, contents*). Searching again replaces the result. The Archive is searched too. *Update all* and *Push all* work inside that folder as in any filter folder.
+**Search repositories** (Enter) asks for a phrase and looks for it in all repositories of the list at once (about three seconds for ninety repositories): in the **name**, in the **commit messages** of all branches, in the **file names** and, unless `SearchContents=0`, in the **contents** of the tracked files (`git grep`). Case does not matter. The result is the folder **Search results** in the root: the same repositories as everywhere, with the same icons, columns and folders, and the *Status* column says where the phrase was found (*found: commit, contents*). Searching again replaces the result. The Archive is searched too. *Update all* and *Push all* work inside that folder as in any filter folder. The row **Clear results** inside the folder (or **Del** on the folder *Search results*) drops the result; nothing in the repositories changes.
 
 ### New repository (a row of the root)
 
@@ -233,7 +233,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.4.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.4.1.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -396,9 +396,12 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 
 ## Changelog
 
+### 4.4.1 (2026-12-11)
+- **Clear results**: a row in the folder *Search results* (and **Del** on that folder) drops the search result and returns to the root; nothing in the repositories changes.
+- **No push to somebody else's repository**: a branch that follows a remote of another owner (a fork's `upstream`, for example) counts as "no remote branch": no `↑7 upstream∕main` row, it is not in *To push* or *Push all*, and Push in the commit window goes to your `origin` (`push -u origin HEAD`).
+
 ### 4.4 (2026-12-11)
 - **`Groups=0`**: no group folders in the root, all repositories in one flat list (like Ctrl+B); the groups stay in `GitRepos.groups.txt` and come back with `Groups=1` (the default). **`Filters=0`** hides the four category folders (Need attention, With changes, To push, To pull). Both are check boxes in the settings window, tab Panel.
-- **No push to somebody else's repository**: a branch that follows a remote of another owner (a fork's `upstream`, for example) counts as "no remote branch": no `↑7 upstream∕main` row, it is not in *To push* or *Push all*, and Push in the commit window goes to your `origin` (`push -u origin HEAD`).
 - **Del on a "not cloned" row** (a repository only on GitHub) now says that there is no local copy and shows a **clickable link** to the repository's Settings on GitHub (Danger Zone); after OK the GitHub list is asked again. The plugin itself never deletes anything on GitHub.
 
 ### 4.3 (2026-12-11)
