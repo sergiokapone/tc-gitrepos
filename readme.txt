@@ -14,6 +14,11 @@ INSTALLATION
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
   logged in ("gh auth login") for private releases and more GitHub requests per hour.
+  Nothing else to install: the plugin uses only DLLs that every Windows has. GitHub parts (your
+  repositories, issues, pull requests, releases, README) go to api.github.com over HTTPS and need
+  internet and, for private repositories, a login (gh auth login, Token= or GitHubUser=). Clone
+  and push over SSH use the SSH key of your Git. The plugin writes GitRepos.ini, GitRepos.groups.txt
+  and two cache files (GitRepos.github.cache, GitRepos.state.cache) next to itself.
 
 THE ROOT
   - The plugin root is one list: repositories on this PC, and those only on GitHub (Status "not cloned"), then the filters, Overview and Update all.

@@ -62,6 +62,8 @@ Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder an
 
 **Requirements:** Total Commander (tested with 11.58, 64-bit; the 32-bit build is included), [Git for Windows](https://git-scm.com/download/win) (`git.exe` in `PATH`, or `Git=` in the ini). Optional: the [GitHub CLI](https://cli.github.com/) logged in (`gh auth login`), then releases of private repositories work and GitHub allows 5000 requests an hour instead of 60.
 
+**Dependencies in short:** the plugin itself needs no libraries, runtimes or redistributables (only DLLs that every Windows has). It runs `git.exe` for everything local. The GitHub parts (the list of your repositories, issues, pull requests, releases, README, clone by link) go straight to `api.github.com` over HTTPS, so they need an internet connection and, for private repositories and a higher request limit, a login (`gh auth login`, `Token=` or `GitHubUser=`). Cloning and pushing over SSH use the SSH key that your Git is set up with, not the plugin. The plugin writes its own files next to itself: `GitRepos.ini`, `GitRepos.groups.txt` and two caches (`GitRepos.github.cache`, `GitRepos.state.cache`).
+
 ## What you see
 
 ### The root: all repositories
