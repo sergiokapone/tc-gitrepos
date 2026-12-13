@@ -16,7 +16,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **4.4.2**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **4.5**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -55,10 +55,10 @@ Freeware. Version **4.4.2**. [Download](https://github.com/sergiokapone/tc-gitre
 
 ## Installation
 
-1. Download `GitRepos-4.4.2.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-4.5.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-4.4.2.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-4.5.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -152,11 +152,12 @@ The first row is the **summary**: `↑2 ↓23  origin∕dev` (two commits not pu
 | Item | What it is |
 |---|---|
 | **README.md** | the README of the repository (F3 or Enter shows it in colour with the [viewer](#patch-and-markdown-viewer-lister)); only when there is one |
-| **Branches** | local and remote branches |
+| **Branches** | local and remote branches. When local branches are already merged into the main branch, the row **Delete merged branches** appears: F3 lists them, Enter asks and deletes them with `git branch -d` (the main and the active branch are never offered, branches on the server are not touched) |
 | **Tags** | all tags |
 | **Releases** | the GitHub releases (only for repositories whose `origin` is on GitHub) |
 | **Pull requests** | the open pull requests of the GitHub repository (first 300 together with the issues); F3 shows title, author, labels, dates and the text, Enter opens the page in the browser |
 | **Issues** | the open issues, the same way |
+| **Actions** | the last 30 runs of GitHub Actions (GitHub Pages builds are runs too). The Status column of the folder sums up the newest run of every workflow (`✓ all passing`, `✗ failed: Build HTML`, `● running`) without making the panel wait. Inside, a run shows its result and duration; F3 = the jobs and the failed steps, Enter = its page in the browser |
 | **Commits** | the last 300 commits of the current branch |
 | **Stashes** | `git stash` entries (shown only when there are any): F3 = what the stash holds (`git stash show -p`), **Enter** = restore it into the working folder (`git stash apply`, asked first; the entry stays), **Del** = drop the entry (Total Commander asks first) |
 | **Changes** | uncommitted files (shown only when there are any) |
@@ -164,6 +165,10 @@ The first row is the **summary**: `↑2 ↓23  origin∕dev` (two commits not pu
 | **→ Repository on GitHub** | Enter opens the repository page on GitHub in the browser (only when `origin` is on GitHub) |
 | **Commit and Push** | Enter opens the [commit window](#commit-and-push-window); F3 shows `git status` |
 | **Overview** | F3 or Enter: the [overview](#overview) of this repository |
+
+Every folder and row of this list can be hidden: settings window, tab **Folders** (or the `Show...=0` keys, `Issues`, `PullRequests`, `Actions`, `Overview` in `GitRepos.ini`).
+
+Releases, issues and runs of a GitHub repository are asked in the background as soon as the repository is opened (`Prefetch=1`), so their folders open at once. Answers of the GitHub API are asked again with their ETag: when nothing changed GitHub answers *304 Not Modified*, which is faster and does not count against the rate limit. **Ctrl+R** in the root shows the local state at once and asks GitHub in the background; the panel is re-read when the list changed.
 
 ### ☁ GitHub: your repositories
 
@@ -233,7 +238,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.4.2.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.5.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -337,8 +342,28 @@ Groups=1
 Filters=1
 ; the row "Search repositories" also looks inside the files (git grep); 0 = names, commit messages and file names only
 SearchContents=1
-; folders "Pull requests" and "Issues" (open ones, from GitHub) in a repository with a GitHub origin; 0 = no
+; folders "Issues" and "Pull requests" (open ones, read from GitHub) in a repository that has a GitHub origin and in the GitHub-only ones; 0 = no
+; (PullRequests follows Issues when it is not set)
 Issues=1
+PullRequests=1
+; folder "Actions": the last runs of GitHub Actions (GitHub Pages builds too), F3 = jobs and failed steps, Enter = the page; 0 = no
+Actions=1
+; releases, issues and runs are asked in the background as soon as a repository is opened, so these folders open at once; 0 = no
+Prefetch=1
+; which folders and rows a repository shows (0 = hidden; the settings window, tab Folders, has them as check boxes)
+ShowSync=1
+ShowReadme=1
+ShowBranches=1
+ShowTags=1
+ShowReleases=1
+ShowCommits=1
+ShowStash=1
+ShowChanges=1
+ShowWorkFolder=1
+ShowGitHubLink=1
+ShowSite=1
+ShowCommitPush=1
+ShowUpdate=1
 ; the row "New repository": the origin of a new repository is the SSH link (git@github.com:...), 0 = the HTTPS link
 NewRepoSsh=0
 ; Del on a local repository moves its folder to the Recycle Bin after a question that says what would be lost; 0 = Del does nothing there
@@ -395,6 +420,13 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 4.5 (2026-12-13)
+- **Actions** (a folder in every repository with a GitHub origin): the last 30 runs of GitHub Actions, GitHub Pages builds included, with an icon per result and the duration; F3 = the jobs and the failed steps, Enter = the page of the run. The Status column of the folder sums up the newest run of every workflow (`✓ all passing`, `✗ failed: Build HTML`, `● running`) without making the panel wait.
+- **Delete merged branches** (a row in *Branches* when there are some): local branches already merged into the main branch; F3 lists them, Enter asks and deletes them with `git branch -d` (never the main or the active branch, never the server).
+- **Tab Folders** in the settings window: every folder and row of a repository can be hidden (`Show...=0`, `Issues`, `PullRequests`, `Actions` in the ini). Pull requests and Issues are switched separately now.
+- **Faster:** Ctrl+R in the root no longer waits 2-3 s for GitHub (the list comes in the background, the panel is re-read when it changed); GitHub answers are asked again with their ETag (*304 Not Modified*: faster, not counted against the rate limit); releases, issues and runs are fetched in the background as soon as a repository is opened, so these folders open at once (`Prefetch=1`).
+- The debug log `GitRepos.log` moves to `GitRepos.log.old` at 2 MB.
 
 ### 4.4.2 (2026-12-11)
 - Right click on the plugin folder, **Properties**, opens the settings window (as it already did on the `[..]` row).

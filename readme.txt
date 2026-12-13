@@ -1,4 +1,4 @@
-GitRepos 4.4.2 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 4.5 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-4.4.2.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-4.5.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-4.4.2.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-4.5.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
@@ -87,15 +87,19 @@ GITHUB (repositories only on GitHub are in the root list)
 
 INSIDE A REPOSITORY
   README.md       the README of the repository; Enter/F3 shows it in colour (Lister part)
-  Branches        local and remote branches; current one marked; ahead/behind; Enter = its files
+  Branches        local and remote branches; current one marked; ahead/behind; Enter = its files.
+                  "Delete merged branches" (when there are some): git branch -d after a question
   Tags            all tags; Enter = the files of that tag (nothing is checked out)
   Releases        GitHub releases: assets (F5 downloads), "Release notes.md", "Source code.zip"
   Pull requests   open pull requests (GitHub origin); F3 = the text, Enter = the page in the browser
-  Issues          open issues, the same way (Issues=0 in the ini hides both folders)
+  Issues          open issues, the same way
+  Actions         the last runs of GitHub Actions (Pages builds too); the folder row sums them up;
+                  F3 = jobs and failed steps, Enter = the page in the browser
   Commits         the last 300 commits; Enter/F3 = the patch, F5 = save as .patch
   Stashes         git stash entries (only when there are any); F3 = what it holds, Enter = restore
                   (git stash apply, the entry stays), Del = drop the entry
   Changes         uncommitted files; F3 = the diff, Enter = the commit window
+  Every folder can be hidden: settings window, tab Folders (ShowTags=0 ..., Issues, PullRequests, Actions).
   Settings row     Enter opens the settings window (check boxes, fields); the same keys are in GitRepos.ini
   -> Working folder        Enter goes to the real folder (WorkFolderOtherPanel=1 in the ini: in the other panel)
   -> Repository on GitHub  Enter opens the repository page on GitHub (origin on GitHub only)
