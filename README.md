@@ -16,7 +16,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **4.5.1**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **4.5.2**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -55,10 +55,10 @@ Freeware. Version **4.5.1**. [Download](https://github.com/sergiokapone/tc-gitre
 
 ## Installation
 
-1. Download `GitRepos-4.5.1.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-4.5.2.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-4.5.1.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-4.5.2.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -238,7 +238,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.5.1.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.5.2.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -420,6 +420,9 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 4.5.2 (2026-12-14)
+- **Icons tell where a repository is:** the usual folder with the red git diamond = on this PC and on GitHub (with the badges "changed" and "not pushed" as before); **grey diamond** = only on this PC (no GitHub `origin`; badge "changed" when there are uncommitted files); **pale blue folder with a cloud** = only on GitHub, not cloned.
 
 ### 4.5.1 (2026-12-14)
 - **Enter on an archive in a release** (zip, 7z, rar ...) opens it in the panel, like a local archive. Before, Total Commander copied it to its `_tc` folder and the system opened it in Windows Explorer. The file is downloaded to the temp folder (`%TEMP%\GitRepos`).
