@@ -423,7 +423,6 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 
 ### 4.5.2 (2026-12-14)
 - **Icons tell where a repository is:** the usual folder with the red git diamond = on this PC and on GitHub (with the badges "changed" and "not pushed" as before); **grey diamond** = only on this PC (no GitHub `origin`; badge "changed" when there are uncommitted files); **blue diamond with a cloud** = only on GitHub, not cloned.
-- **Release notes are in English only.** The generated `Release notes.md` (F3 on a release) used the language of Total Commander for its labels (Tag, Date, Author, Assets ...) above the English text of the release; now the labels are English too.
 
 ### 4.5.1 (2026-12-14)
 - **Enter on an archive in a release** (zip, 7z, rar ...) opens it in the panel, like a local archive. Before, Total Commander copied it to its `_tc` folder and the system opened it in Windows Explorer. The file is downloaded to the temp folder (`%TEMP%\GitRepos`).
