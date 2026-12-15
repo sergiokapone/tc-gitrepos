@@ -103,7 +103,7 @@ The row **New repository** makes a repository from a folder, or from a folder th
 - **Folder**: a full path. Type it, press **Browse...** (the Windows folder window, with a "Make New Folder" button), or press **Other panel** to take the folder that the other Total Commander panel shows (it must be an ordinary disk folder). A folder that does not exist is created. The name on GitHub follows the last part of the path until you type your own.
 - **Visibility** (private by default), **Description**, the **Group** of the new repository in your list, and **Create**: *On GitHub and on this PC* or *Only on this PC* (just `git init` and the first commit).
 
-Before anything happens you are asked once, and told how many files go into the first commit (what `.gitignore` leaves out is not counted), with a **warning for big files** (50 MB and more; GitHub refuses over 100 MB) and for **what looks like secrets** (`.env`, private keys, `.pem`, `.key`, `credentials.json`...). Then: `git init` (branch `main`), the first commit (an empty folder gets a `README.md`), the repository on GitHub through the API (`gh` is **not** needed: the GitHub CLI login, `Token=` with the `repo` right, or the same token as for the repository list is used), `git remote add origin`, and `git push -u origin` in a window of its own (a git login window appears as usual). The repository then appears in the list and in the chosen group; a folder outside `Roots` is added to `Repos=` in the ini. `NewRepoSsh=1` makes the origin the SSH link instead of HTTPS.
+Before anything happens you are asked once, and told how many files go into the first commit (what `.gitignore` leaves out is not counted), with a **warning for big files** (50 MB and more; GitHub refuses over 100 MB) and for **what looks like secrets** (`.env`, private keys, `.pem`, `.key`, `credentials.json`...). Then: `git init` (branch `main`), the first commit (an empty folder gets a `README.md`), the repository on GitHub through the API (`gh` is **not** needed: the GitHub CLI login, `Token=` with the `repo` right, or the same token as for the repository list is used), `git remote add origin`, and `git push -u origin` in a window of its own (a git login window appears as usual). The repository then appears in the list and in the chosen group; a folder outside the listed ones is added to `Roots=` in the ini (the same list as in the settings). `NewRepoSsh=1` makes the origin the SSH link instead of HTTPS.
 
 Safe to repeat: a folder that already is a repository keeps its commits (only the origin is added and pushed), and one that already has an **origin** is left alone. Nothing is deleted or overwritten; if GitHub refuses (the name is taken, no right), everything is already prepared locally and you are told why.
 
@@ -111,7 +111,7 @@ Safe to repeat: a folder that already is a repository keeps its commits (only th
 
 ### Delete a local repository (Del)
 
-**Del** on a local repository (in the root, a group or a filter folder; TC asks its own question first) moves its **folder to the Windows Recycle Bin**, so it can be restored from there. Before that a window says what would be lost, because it exists only on this disk: **changes not committed**, **commits that are on no remote** (all of them when there is no remote), **stashes**, and the **ignored files** (builds, `.env`; they are not in git). When there is anything of the first three, the window is a warning and you must **type the name of the folder** to confirm; a repository that is fully committed and pushed gets a plain question. If git cannot be asked, it is treated as the risky case. The repository leaves the list, its `Repos=` entry and its group; if the shell cannot use the bin (a very big folder) it asks before deleting for good. `DeleteLocal=0` turns the feature off (Del does nothing there).
+**Del** on a local repository (in the root, a group or a filter folder; TC asks its own question first) moves its **folder to the Windows Recycle Bin**, so it can be restored from there. Before that a window says what would be lost, because it exists only on this disk: **changes not committed**, **commits that are on no remote** (all of them when there is no remote), **stashes**, and the **ignored files** (builds, `.env`; they are not in git). When there is anything of the first three, the window is a warning and you must **type the name of the folder** to confirm; a repository that is fully committed and pushed gets a plain question. If git cannot be asked, it is treated as the risky case. The repository leaves the list, its entry in `Roots=` (if you had listed it there) and its group; if the shell cannot use the bin (a very big folder) it asks before deleting for good. `DeleteLocal=0` turns the feature off (Del does nothing there).
 
 **The repository on GitHub is never touched.** After the local Del it stays in the list as **☁ not cloned** (with *Clone*). To delete it on GitHub too, use the *Danger Zone* at the bottom of the repository's **Settings** on github.com: GitHub asks for the name and your confirmation there (the plugin deliberately has no button for it; Del on that row only says so).
 
@@ -310,7 +310,7 @@ The plugin also suggests a default column set (Branch, Status, Last commit, Size
 
 Everything works without settings. To change something, copy `GitRepos.ini.example` to `GitRepos.ini` next to the plugin:
 
-``ini
+```ini
 [GitRepos]
 ; where to look for repositories (";"-separated, %VARIABLES% allowed): folders (searched inside) and single repositories; default: <drive of TC>\Projects
 Roots=D:\Projects;E:\Work;D:\Tools\dotfiles
@@ -412,7 +412,7 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 ## Limits
 
 - Releases are GitHub only (no GitLab / Gitea yet).
-- A repository nested inside another repository is not found by the scan; add it to `Repos=`.
+- A repository nested inside another repository is not found by the scan; add it to the list in `Roots=` by its own path.
 - **☁ GitHub** lists your own repositories unless `GitHubAffiliation=` says more. A repository that is not cloned shows no *Changes*, and large files come through the API one by one (a whole folder is better cloned).
 - Pull requests and Issues show the open ones only (the first 300 together); a repository with Issues switched off shows one row that says so. Stashes can be restored and dropped, not created: the plugin makes them itself only when you switch a branch with changes.
 - Search looks in the repositories of the list on this PC (the ones only on GitHub are not searched); a very large repository makes it slower.
@@ -426,6 +426,7 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - **One list for everything:** one field *Where to look for repositories* with a **...** button instead of two. The list is like the "Edit environment variable" window of Windows (Add, Edit, Browse..., Delete, Move up / Move down); every row says what it is: a **folder** (searched inside), a **repository** (has `.git`) or *not found*. An old `Repos=` list in your ini is moved into this list when you press OK; *Clone* goes to the first folder of the list.
 - **Find on a disk...:** looks for `.git` folders in a chosen drive or folder (up to 8 levels, no system folders, no `node_modules`, in the background, with a Cancel button; about a second on a disk of 30 000 folders) and adds the repositories that are not inside the listed folders yet. It runs only when you press the button.
 - Buttons of the settings, the list, the commit window and the message boxes are strictly rectangular now.
+- **Create / Clone / Delete use the same list:** a repository created or cloned outside the listed folders becomes a row of `Roots=`; Del takes its row away again. Rows are kept tidy (`D:\x`, no trailing `\`, no `/`), **Find on a disk** no longer adds a repository twice when the same path is written differently, and it only counts a repository as covered by a folder row when a real scan of that folder would reach it. An empty list shows the default folder, so adding one repository does not silently drop it. The list is no longer cut at 4096 characters, and you are told when it is too long to save.
 - Long lists work: the field of the settings is no longer cut at 1200 / 4096 characters.
 
 ### 4.5.3 (2026-12-15)
@@ -457,7 +458,7 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - **Del on a "not cloned" row** (a repository only on GitHub) now says that there is no local copy and shows a **clickable link** to the repository's Settings on GitHub (Danger Zone); after OK the GitHub list is asked again. The plugin itself never deletes anything on GitHub.
 
 ### 4.3 (2026-12-11)
-- **Del on a local repository** moves its folder to the Recycle Bin after a question that says what would be lost (changes not committed, commits on no remote, stashes, ignored files); when there is something to lose you type the folder name to confirm. The repository leaves the list, `Repos=` and its group. `DeleteLocal=0` turns it off. The repository on GitHub is never touched.
+- **Del on a local repository** moves its folder to the Recycle Bin after a question that says what would be lost (changes not committed, commits on no remote, stashes, ignored files); when there is something to lose you type the folder name to confirm. The repository leaves the list, its entry in `Roots=` and its group. `DeleteLocal=0` turns it off. The repository on GitHub is never touched.
 
 ### 4.2 (2026-12-11)
 - **New repository** (a row of the root): publish a folder, or a folder that does not exist yet, as a repository: a window with the folder (Browse..., or **Other panel** = the folder of the other Total Commander panel), the name, visibility, description and group; then `git init`, the first commit, the repository on GitHub through the API (no `gh` needed), `git remote add origin` and `git push -u origin`. Before it you see how many files go into the commit, with a warning for big files and for what looks like secrets. A folder with an origin is left alone; nothing is deleted. Also from a button of Total Commander (`rundll32`, see the README). New setting `NewRepoSsh`.

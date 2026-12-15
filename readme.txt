@@ -138,7 +138,7 @@ KEYS
   F7 / F6 / Del   root: new group / move a repository into a group, rename a group / dissolve a group
 
 SETTINGS  (copy GitRepos.ini.example to GitRepos.ini next to the plugin; all keys optional)
-  Roots, Depth, Repos,
+  Roots, Depth,
   Git, Token, UseGhToken, Commits, Releases, SourceZip, DefaultColumns, Threads, Overview, Groups, Filters, Theme,
   Language; [View] LineNumbers, Wrap, FontSize for the patch viewer (its ini is the one next to
   GitRepos.wlx64).
@@ -153,7 +153,7 @@ SAFETY AND PRIVACY
 
 LIMITS
   Releases: GitHub only. A repository nested inside another one is not found by the scan
-  (add it to Repos=). Commits shows the current branch. Git LFS files appear as pointers.
+  (add it to Roots=). Commits shows the current branch. Git LFS files appear as pointers.
 
 Full description with screenshots: https://github.com/sergiokapone/tc-gitrepos
 Freeware, see LICENSE.txt.
