@@ -23,7 +23,7 @@ INSTALLATION
 THE ROOT
   - The plugin root is one list: repositories on this PC, and those only on GitHub (Status "not cloned"), then the filters, Overview and Update all.
   - Every git repository under <drive of Total Commander>\Projects (5 levels deep) is a folder.
-    Other places: Roots= (several folders) and Repos= (single repositories) in GitRepos.ini.
+    Other places: Roots= (folders and single repositories, one list in the settings window) in GitRepos.ini.
   - Icons: clean / uncommitted changes / commits not pushed.
   - Columns: Branch, Status ("clean", "2 modified 1 new", up/down arrows = to push/pull),
     Commit, Subject (last commit), Author, Remote (origin URL), Path, Downloads,

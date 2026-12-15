@@ -72,9 +72,9 @@ Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder an
 
 The root of the plugin is one list of all your repositories: the ones on this PC with their state, and the ones that are only on GitHub (marked **☁ not cloned**, see below), then the four filter folders, **Overview** and **Update all**. Old paths with `Local\` or `☁ GitHub\` still work.
 
-Every git repository found in your projects folder is a folder of its own. By default GitRepos searches `<drive of Total Commander>\Projects` five levels deep; change it with `Roots=` (several folders allowed) and add single repositories elsewhere with `Repos=` (see [Settings](#settings)). A repository inside another repository is not searched; list it in `Repos=`.
+Every git repository found in your projects folder is a folder of its own. By default GitRepos searches `<drive of Total Commander>\Projects` five levels deep; change it with `Roots=` (several folders and single repositories allowed; see [Settings](#settings)). A repository inside another repository is not searched; list it in `Roots=` by its own path.
 
-In the settings window (tab *Repositories*) the **...** button next to *Folders with repositories* and *Single repositories* opens a list like the "Edit environment variable" window of Windows: **Add**, **Edit**, **Browse...**, **Delete** (and **Move up / Move down** for the folders: the first folder is where *Clone* puts a repository). The list of single repositories also has **Find on a disk...**: you choose a drive or a folder, GitRepos looks for `.git` folders in it (up to 8 levels, no system folders, no `node_modules`, in the background, with a Cancel button; about a second on a disk of 30 000 folders) and adds the repositories that are not inside your `Roots=` folders yet. The search runs only when you press the button, never at start.
+In the settings window (tab *Repositories*) the **...** button next to *Where to look for repositories* opens one list like the "Edit environment variable" window of Windows: **Add**, **Edit**, **Browse...**, **Delete**, **Move up / Move down** (the first folder is where *Clone* puts a repository). Every row says what it is: a **folder** (searched inside, `Depth=` levels deep), a **repository** (a folder with `.git`) or *not found*, so one list holds both. **Find on a disk...**: you choose a drive or a folder, GitRepos looks for `.git` folders in it (up to 8 levels, no system folders, no `node_modules`, in the background, with a Cancel button; about a second on a disk of 30 000 folders) and adds the repositories that are not inside the listed folders yet. The search runs only when you press the button, never at start.
 
 The icon tells the state before you read anything:
 
@@ -312,12 +312,11 @@ Everything works without settings. To change something, copy `GitRepos.ini.examp
 
 ``ini
 [GitRepos]
-; folders searched for repositories (";"-separated, %VARIABLES% allowed); default: <drive of TC>\Projects
-Roots=D:\Projects;E:\Work
-; how deep to look inside Roots
+; where to look for repositories (";"-separated, %VARIABLES% allowed): folders (searched inside) and single repositories; default: <drive of TC>\Projects
+Roots=D:\Projects;E:\Work;D:\Tools\dotfiles
+; how deep to look inside the folders of Roots
 Depth=5
-; single repositories anywhere else (";"-separated)
-Repos=D:\Tools\dotfiles
+; (the old separate Repos= list still works; the settings window moves it into Roots)
 ; git.exe; empty = from PATH, then Program Files\Git\cmd\git.exe
 Git=
 ; GitHub token for releases; empty = the GitHub CLI login (gh auth token) when UseGhToken=1
@@ -424,9 +423,10 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 ## Changelog
 
 ### 4.5.4 (2026-12-15)
-- **Lists of folders in the settings:** the **...** button next to *Folders with repositories* and *Single repositories* opens a list (Add, Edit, Browse..., Delete; Move up / Move down for the folders, because the first one is where *Clone* puts a repository), instead of one long `a;b;c` field.
-- **Find on a disk...** (in the list of single repositories): looks for `.git` folders in a chosen drive or folder (up to 8 levels, no system folders, no `node_modules`, in the background, with a Cancel button; about a second on a disk of 30 000 folders) and adds the repositories that are not inside the `Roots=` folders yet. It runs only when you press the button.
-- Long lists work: the fields of the settings and the `Repos=` list are no longer cut at 1200 / 4096 characters.
+- **One list for everything:** one field *Where to look for repositories* with a **...** button instead of two. The list is like the "Edit environment variable" window of Windows (Add, Edit, Browse..., Delete, Move up / Move down); every row says what it is: a **folder** (searched inside), a **repository** (has `.git`) or *not found*. An old `Repos=` list in your ini is moved into this list when you press OK; *Clone* goes to the first folder of the list.
+- **Find on a disk...:** looks for `.git` folders in a chosen drive or folder (up to 8 levels, no system folders, no `node_modules`, in the background, with a Cancel button; about a second on a disk of 30 000 folders) and adds the repositories that are not inside the listed folders yet. It runs only when you press the button.
+- Buttons of the settings, the list, the commit window and the message boxes are strictly rectangular now.
+- Long lists work: the field of the settings is no longer cut at 1200 / 4096 characters.
 
 ### 4.5.3 (2026-12-15)
 - **Smooth buttons in the commit window:** the buttons of the "Commit and Push" window (Fetch, Pull, Push, Commit ...) are drawn with anti-aliased rounded corners, like the settings window and the message box, in the dark and the light theme.
