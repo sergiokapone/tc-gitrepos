@@ -70,7 +70,7 @@ Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder an
 
 ### The root: all repositories
 
-The root of the plugin is one list of all your repositories: the ones on this PC with their state, and the ones that are only on GitHub (marked **☁ not cloned**, see below), then the folders **Need attention** (with the number of repositories in it, not shown when empty), **Open issues** and **Pull requests**, **Overview** and **Pull all**. Old paths with `Local\` or `☁ GitHub\` still work.
+The root of the plugin is one list of all your repositories: the ones on this PC with their state, and the ones that are only on GitHub (marked **☁ not cloned**, see below), then, at the bottom, the rows **Need attention** (with the number of repositories in it, not shown when empty), **Open issues** and **Pull requests** (Enter opens the list); **Overview** and **Pull all** are rows too. Old paths with `Local\` or `☁ GitHub\` still work.
 
 Every git repository found in your projects folder is a folder of its own. By default GitRepos searches `<drive of Total Commander>\Projects` five levels deep; change it with `Roots=` (several folders and single repositories allowed; see [Settings](#settings)). A repository inside another repository is not searched; list it in `Roots=` by its own path.
 
@@ -86,9 +86,9 @@ The icon tells the state before you read anything:
 
 The columns show the current branch, the state (`✓ clean`, `1 modified 1 deleted 1 new ↑2`, `↓2`), the last commit message, author, origin URL and the working folder. The state of all repositories is read in the background, several at once, so the folder opens immediately and the columns fill in within a second or two.
 
-### Open issues and Pull requests (folders of the root)
+### Open issues and Pull requests (rows of the root)
 
-The two folders collect the open issues and the open pull requests of **all your repositories**, one row each: `repository #12 - title`. Enter opens the page on GitHub, F3 shows the description, the columns give the labels, the title, the author and the date. The number beside each folder is counted in the background, so it is there without entering. Only repositories that GitHub reports as having open items are asked; repositories of others opened by link are left out. Ctrl+R asks again. `Issues=0` / `PullRequests=0` hide the folders.
+The two lists collect the open issues and the open pull requests of **all your repositories**, one row each: `repository #12 - title`. Enter opens the page on GitHub, F3 shows the description, the columns give the labels, the title, the author and the date. The number on each row is counted in the background, so it is there without entering. Only repositories that GitHub reports as having open items are asked; repositories of others opened by link are left out. Ctrl+R asks again. `Issues=0` / `PullRequests=0` hide the rows.
 
 ## Patch and Markdown viewer (Lister)
 
@@ -221,7 +221,7 @@ ShowUpdate=1
 NewRepoSsh=0
 ; Del on a local repository moves its folder to the Recycle Bin after a question that says what would be lost; 0 = Del does nothing there
 DeleteLocal=1
-; "☁ GitHub" folder; the user name when there is no login; hide forks / archived; where Clone puts repositories (empty = first of Roots)
+; repositories that are only on GitHub (GitHubFolder); the user name when there is no login; hide forks / archived; where Clone puts repositories (empty = first of Roots)
 AutoFetch=0
 GitHubFolder=1
 GitHubUser=
@@ -276,8 +276,10 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 
 ### 4.7.0 (2026-12-16)
 
-- **One folder *Need attention* in the root** instead of four: the repositories with changes or commits to push or pull, with their number; the *Status* column says what each one waits for. *Need attention* is not shown when there is nothing in it.
-- **Pull requests and issues of all repositories in the root**: the folders *Pull requests* and *Open issues* show their number at once and list the items themselves (`repository #12 - title`); Enter opens one on GitHub, F3 shows its text.
+- **Three rows at the bottom of the root:** *Need attention*, *Open issues* and *Pull requests* no longer mix with the repositories. They are rows under all folders, next to each other; Enter opens the list, the number stays on the row.
+- The settings window shows the version of the plugin. The check box of the GitHub tab that decides whether repositories only on GitHub are listed now says so.
+- **One *Need attention* list in the root** instead of four folders: the repositories with changes or commits to push or pull, with their number; the *Status* column says what each one waits for. *Need attention* is not shown when there is nothing in it.
+- **Pull requests and issues of all repositories in the root**: *Pull requests* and *Open issues* show their number at once and list the items themselves (`repository #12 - title`); Enter opens one on GitHub, F3 shows its text.
 - **One word, one meaning:** *Update all* is now **Pull all**, *Update repository* is **Pull changes**, *Refresh* in the commit window is **Reload** (similar changes in Ukrainian and Russian, where the commit window and its row also got one common name).
 - The main button of the settings and new repository windows is highlighted; hints and drop-down lists of the settings are in the language of the plugin.
 - Fixed: in the dark theme Enter on a focused *Cancel* acted as *OK* (saved the settings or started creating a repository).
