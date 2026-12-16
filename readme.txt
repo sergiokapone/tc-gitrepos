@@ -21,7 +21,7 @@ INSTALLATION
   and two cache files (GitRepos.github.cache, GitRepos.state.cache) next to itself.
 
 THE ROOT
-  - The plugin root is one list: repositories on this PC, and those only on GitHub (Status "not cloned"), then the folder "Need attention", Overview and Pull all.
+  - The plugin root is one list: repositories on this PC, and those only on GitHub (Status "not cloned"), then the folders "Need attention" (not shown when empty), "Open issues" and "Pull requests", Overview and Pull all.
   - Every git repository under <drive of Total Commander>\Projects (5 levels deep) is a folder.
     Other places: Roots= (folders and single repositories, one list in the settings window) in GitRepos.ini.
   - Icons: clean / uncommitted changes / commits not pushed.
@@ -56,9 +56,10 @@ DELETE A LOCAL REPOSITORY (Del)
   - The repository on GitHub is never touched (delete it in its Settings, Danger Zone, on github.com); Del on its
     "not cloned" row only says so.
 
-OPEN ISSUES (a folder of the root)
-  - Lists the repositories (on this PC and only on GitHub) that have open issues, so that a new one is not
-    missed. Status: "2 issues" (and "+ 1 PR"; pull requests of bots are not issues). Ctrl+R asks GitHub again.
+OPEN ISSUES AND PULL REQUESTS (two folders of the root)
+  - They list the open issues / pull requests of all your repositories, one row each:
+    "repository #12 - title". Enter opens the page on GitHub, F3 shows the description; the number beside the
+    folder is there without entering it. Ctrl+R asks GitHub again. Issues=0 / PullRequests=0 hide the folders.
     Needs the GitHub access of the repository list (gh auth login, Token= or GitHubUser=).
 
 PUSH ALL AND SEARCH (rows of the root)
@@ -70,9 +71,8 @@ PUSH ALL AND SEARCH (rows of the root)
     "Search results" in the root (the same repositories); the Status column says where it was found.
 
 FILTERS AND UPDATE ALL (in "Local")
-  - The folder "Need attention" (in the root) lists the repositories with changes or commits to push or pull; inside
-    it are "With changes", "To push", "To pull" and "Open issues". The Status column says how many; an empty folder
-    is not shown.
+  - The folder "Need attention" (in the root) lists the repositories with changes or commits to push or pull; the
+    Status column says what each one waits for. The folder shows their number and is not shown when there are none.
   - "Pull all" (in Local and in every filter folder): git fetch --prune for each repository of
     that folder and, only where safe (clean working folder, nothing to push, new commits on the
     server), git pull --ff-only. One summary at the end. Nothing is merged, deleted or overwritten.

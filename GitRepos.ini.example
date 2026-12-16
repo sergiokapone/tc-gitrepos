@@ -27,7 +27,7 @@ Threads=0
 Overview=1
 ; your group folders in the root ([Soft], [Kpi] ...), 0 = no folders: all repositories in one flat list (like Ctrl+B)
 Groups=1
-; the folder "Need attention" in the root (inside: With changes, To push, To pull, Open issues), 0 = no
+; the folder "Need attention" in the root (changes, commits to push or pull), 0 = no
 ; (an empty category folder is not shown)
 Filters=1
 ; the row "Search repositories" in the root also looks inside the files (git grep); 0 = names, commit messages and file names only
