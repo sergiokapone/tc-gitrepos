@@ -20,7 +20,7 @@ Freeware. Version **4.7.0**. [Download](https://github.com/sergiokapone/tc-gitre
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
-![The root: every repository with branch, state and last commit; the folders inside a repository](screenshots/1-root.png)
+![The root: every repository with branch, state and last commit; on the right the folder Need attention](screenshots/1-root.png)
 
 ---
 
@@ -70,7 +70,7 @@ Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder an
 
 ### The root: all repositories
 
-The root of the plugin is one list of all your repositories: the ones on this PC with their state, and the ones that are only on GitHub (marked **☁ not cloned**, see below), then the filter folders (each with the number of repositories in it; an empty one is not shown), **Overview** and **Pull all**. Old paths with `Local\` or `☁ GitHub\` still work.
+The root of the plugin is one list of all your repositories: the ones on this PC with their state, and the ones that are only on GitHub (marked **☁ not cloned**, see below), then the folder **Need attention** (with the number of repositories in it; inside are **With changes**, **To push**, **To pull** and **Open issues**; empty ones are not shown), **Overview** and **Pull all**. Old paths with `Local\` or `☁ GitHub\` still work.
 
 Every git repository found in your projects folder is a folder of its own. By default GitRepos searches `<drive of Total Commander>\Projects` five levels deep; change it with `Roots=` (several folders and single repositories allowed; see [Settings](#settings)). A repository inside another repository is not searched; list it in `Roots=` by its own path.
 
@@ -86,9 +86,9 @@ The icon tells the state before you read anything:
 
 The columns show the current branch, the state (`✓ clean`, `1 modified 1 deleted 1 new ↑2`, `↓2`), the last commit message, author, origin URL and the working folder. The state of all repositories is read in the background, several at once, so the folder opens immediately and the columns fill in within a second or two.
 
-### Open issues (a folder of the root)
+### Open issues (inside Need attention)
 
-So that an issue somebody opened on your repository is not missed, the root has the folder **Open issues**. It lists the repositories (on this PC and the ones only on GitHub, groups do not matter) that have open **issues**, and the *Status* column says how many: `● 2 issues` (`● 1 issue  + 2 PR` when pull requests are open too; pull requests of bots are not counted as issues). Enter on a repository there opens it like anywhere else; its **Issues** folder has the issues, F3 shows the text, Enter opens the page in the browser. The folder is read from GitHub when you open it (the list of your repositories already says which ones have anything open, so only those are asked); **Ctrl+R** in it asks GitHub again. Closed or all-quiet repositories are not listed, and when nothing is open the folder says so. It needs the same GitHub access as the list of your repositories (`gh auth login`, `Token=` or `GitHubUser=`).
+So that an issue somebody opened on your repository is not missed, the folder **Need attention** has the folder **Open issues**. It lists the repositories (on this PC and the ones only on GitHub, groups do not matter) that have open **issues**, and the *Status* column says how many: `● 2 issues` (`● 1 issue  + 2 PR` when pull requests are open too; pull requests of bots are not counted as issues). Enter on a repository there opens it like anywhere else; its **Issues** folder has the issues, F3 shows the text, Enter opens the page in the browser. The folder is read from GitHub when you open it (the list of your repositories already says which ones have anything open, so only those are asked); **Ctrl+R** in it asks GitHub again. Closed or all-quiet repositories are not listed, and when nothing is open the folder says so. It needs the same GitHub access as the list of your repositories (`gh auth login`, `Token=` or `GitHubUser=`).
 
 ### Push all and Search (rows of the root)
 
@@ -117,7 +117,7 @@ Safe to repeat: a folder that already is a repository keeps its commits (only th
 
 ### Local: filters and Pull all
 
-Besides the repositories, **Local** has four filter folders, each listing only the repositories that match (they open like any other repository, with the same icons and columns):
+The folder **Need attention** in the root lists the repositories that wait for you and holds three narrower lists and **Open issues**. Each lists only the repositories that match (they open like any other repository, with the same icons and columns):
 
 | Folder | Shows |
 |---|---|
@@ -340,7 +340,7 @@ Threads=0
 Overview=1
 ; your group folders in the root ([Soft], [Kpi] ...), 0 = no folders: all repositories in one flat list (like Ctrl+B)
 Groups=1
-; the category folders in the root (Need attention, With changes, To push, To pull), 0 = no
+; the folder "Need attention" in the root (inside: With changes, To push, To pull, Open issues), 0 = no
 Filters=1
 ; the row "Search repositories" also looks inside the files (git grep); 0 = names, commit messages and file names only
 SearchContents=1
@@ -425,7 +425,7 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 
 ### 4.7.0 (2026-12-16)
 
-- **Numbers on the filter folders:** *Need attention*, *With changes*, *To push*, *To pull* say in the *Status* column how many repositories they hold, and an empty one is not shown. *Open issues* is hidden when no repository on GitHub has open issues or pull requests; its number appears once the folder has been opened.
+- **One folder *Need attention* in the root** instead of five: it lists the repositories with changes or commits to push or pull, and holds the narrower *With changes*, *To push*, *To pull* and *Open issues*. Every folder says in the *Status* column how many repositories it holds; empty ones are not shown.
 - **One word, one meaning:** *Update all* is now **Pull all**, *Update repository* is **Pull changes**, *Refresh* in the commit window is **Reload** (similar changes in Ukrainian and Russian, where the commit window and its row also got one common name).
 - The main button of the settings and new repository windows is highlighted; hints and drop-down lists of the settings are in the language of the plugin.
 - Fixed: in the dark theme Enter on a focused *Cancel* acted as *OK* (saved the settings or started creating a repository).

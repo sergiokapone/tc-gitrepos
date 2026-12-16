@@ -1,11 +1,10 @@
 ; GitRepos.ini - put next to GitRepos.wfx64 (all keys are optional; the defaults are shown)
 [GitRepos]
-; folders searched for git repositories (";"-separated, %VARS% allowed); default: <drive of Total Commander>\Projects
-;Roots=D:\Projects;E:\Work
-; how deep to look inside Roots
+; where to look for repositories (";"-separated, %VARS% allowed): folders (searched inside) and single repositories; default: <drive of Total Commander>\Projects
+;Roots=D:\Projects;E:\Work;D:\Tools\dotfiles
+; how deep to look inside the folders of Roots
 Depth=5
-; extra repositories outside Roots (";"-separated)
-Repos=
+; (the old separate list of single repositories, Repos=, still works; the settings window moves it into Roots)
 ; path to git.exe; empty = from PATH, then "Program Files\Git\cmd\git.exe"
 Git=
 ; GitHub token for releases (more requests per hour, private repositories); empty = the GitHub CLI login ("gh auth token") when UseGhToken=1
@@ -26,6 +25,39 @@ WorkFolderOtherPanel=0
 Threads=0
 ; "ⓘ Overview" in the root and in every repository, 0 = no
 Overview=1
+; your group folders in the root ([Soft], [Kpi] ...), 0 = no folders: all repositories in one flat list (like Ctrl+B)
+Groups=1
+; the folder "Need attention" in the root (inside: With changes, To push, To pull, Open issues), 0 = no
+; (an empty category folder is not shown)
+Filters=1
+; the row "Search repositories" in the root also looks inside the files (git grep); 0 = names, commit messages and file names only
+SearchContents=1
+; folders "Issues" and "Pull requests" (open ones, read from GitHub) in a repository that has a GitHub origin and in the GitHub-only ones; 0 = no
+; (PullRequests follows Issues when it is not set)
+Issues=1
+PullRequests=1
+; folder "Actions": the last runs of GitHub Actions (GitHub Pages builds too), F3 = jobs and failed steps, Enter = the page; 0 = no
+Actions=1
+; releases, issues and runs are asked in the background as soon as a repository is opened, so these folders open at once; 0 = no
+Prefetch=1
+; which folders and rows a repository shows (0 = hidden; the settings window, tab Folders, has them as check boxes)
+ShowSync=1
+ShowReadme=1
+ShowBranches=1
+ShowTags=1
+ShowReleases=1
+ShowCommits=1
+ShowStash=1
+ShowChanges=1
+ShowWorkFolder=1
+ShowGitHubLink=1
+ShowSite=1
+ShowCommitPush=1
+ShowUpdate=1
+; the row "New repository": the origin of a new repository is the SSH link (git@github.com:...), 0 = the HTTPS link
+NewRepoSsh=0
+; Del on a local repository moves its folder to the Recycle Bin after a question that says what would be lost; 0 = Del does nothing there
+DeleteLocal=1
 ; light / dark / auto (= Total Commander's DarkMode) for the "Commit and Push" window and the patch viewer
 Theme=auto
 ; uk / ru / en / auto (= Total Commander's language)

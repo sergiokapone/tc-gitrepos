@@ -21,7 +21,7 @@ INSTALLATION
   and two cache files (GitRepos.github.cache, GitRepos.state.cache) next to itself.
 
 THE ROOT
-  - The plugin root is one list: repositories on this PC, and those only on GitHub (Status "not cloned"), then the filters, Overview and Pull all.
+  - The plugin root is one list: repositories on this PC, and those only on GitHub (Status "not cloned"), then the folder "Need attention", Overview and Pull all.
   - Every git repository under <drive of Total Commander>\Projects (5 levels deep) is a folder.
     Other places: Roots= (folders and single repositories, one list in the settings window) in GitRepos.ini.
   - Icons: clean / uncommitted changes / commits not pushed.
@@ -70,8 +70,9 @@ PUSH ALL AND SEARCH (rows of the root)
     "Search results" in the root (the same repositories); the Status column says where it was found.
 
 FILTERS AND UPDATE ALL (in "Local")
-  - Folders "Need attention", "With changes", "To push", "To pull" list only the matching repositories. The Status
-    column says how many; an empty folder is not shown.
+  - The folder "Need attention" (in the root) lists the repositories with changes or commits to push or pull; inside
+    it are "With changes", "To push", "To pull" and "Open issues". The Status column says how many; an empty folder
+    is not shown.
   - "Pull all" (in Local and in every filter folder): git fetch --prune for each repository of
     that folder and, only where safe (clean working folder, nothing to push, new commits on the
     server), git pull --ff-only. One summary at the end. Nothing is merged, deleted or overwritten.
