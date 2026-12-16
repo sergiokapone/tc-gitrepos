@@ -1,4 +1,4 @@
-GitRepos 4.6.0 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 4.7.0 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-4.6.0.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-4.7.0.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-4.6.0.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-4.7.0.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
@@ -21,7 +21,7 @@ INSTALLATION
   and two cache files (GitRepos.github.cache, GitRepos.state.cache) next to itself.
 
 THE ROOT
-  - The plugin root is one list: repositories on this PC, and those only on GitHub (Status "not cloned"), then the filters, Overview and Update all.
+  - The plugin root is one list: repositories on this PC, and those only on GitHub (Status "not cloned"), then the filters, Overview and Pull all.
   - Every git repository under <drive of Total Commander>\Projects (5 levels deep) is a folder.
     Other places: Roots= (folders and single repositories, one list in the settings window) in GitRepos.ini.
   - Icons: clean / uncommitted changes / commits not pushed.
@@ -36,7 +36,7 @@ GROUPS (in the root)
     return to the root; nothing is deleted on disk or on GitHub). One level, one group per repository.
   - Kept in GitRepos.groups.txt next to the plugin: [Group], then one repository per line.
   - The group "Archive" (Архів, Архив): its repositories are not read in the background, not fetched,
-    skipped by "Update all" and left out of the filter folders.
+    skipped by "Pull all" and left out of the filter folders.
 
 NEW REPOSITORY (a row of the root)
   - Enter opens a window: the folder (type it, "Browse..." or "Other panel" = the folder of the other
@@ -70,8 +70,9 @@ PUSH ALL AND SEARCH (rows of the root)
     "Search results" in the root (the same repositories); the Status column says where it was found.
 
 FILTERS AND UPDATE ALL (in "Local")
-  - Folders "Need attention", "With changes", "To push", "To pull" list only the matching repositories.
-  - "Update all" (in Local and in every filter folder): git fetch --prune for each repository of
+  - Folders "Need attention", "With changes", "To push", "To pull" list only the matching repositories. The Status
+    column says how many; an empty folder is not shown.
+  - "Pull all" (in Local and in every filter folder): git fetch --prune for each repository of
     that folder and, only where safe (clean working folder, nothing to push, new commits on the
     server), git pull --ff-only. One summary at the end. Nothing is merged, deleted or overwritten.
 
