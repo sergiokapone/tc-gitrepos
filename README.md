@@ -12,11 +12,11 @@
 - **Stashes, Pull requests, Issues** as folders inside a repository, and a column with the days since the last commit.
 - **Branches, tags, releases** as folders, with their files, release assets and notes.
 - **Patch viewer**: commits and diffs with line numbers, tinted added / removed lines and the changed words marked.
-- **Commit and Push window** in the Total Commander theme (light or dark).
+- **Commit and Push window** in the Total Commander theme (light or dark), with a draggable splitter, rich diff with line numbers and changed-word highlighting, and cancellable `git` commands.
 - **Own icons** for every kind of item.
-- 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
+- 32-bit and 64-bit, external translations in `lang\*.lng` (English, Ukrainian, Russian included; add your own language as a UTF-8 `.lng` file), follows Total Commander, only system DLLs, needs nothing but `git`.
 
-Freeware. Version **4.7.0**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **4.8.0**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -55,12 +55,12 @@ Freeware. Version **4.7.0**. [Download](https://github.com/sergiokapone/tc-gitre
 
 ## Installation
 
-1. Download `GitRepos-4.7.0.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
-2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
+1. Download `GitRepos-4.8.0.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin (together with the `lang\` folder) to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-4.7.0.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-4.8.0.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
-Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
+Manual installation: copy `GitRepos.wfx`, `GitRepos.wfx64` and the `lang\` folder into one directory and add the plugin under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer copy `GitRepos.wlx64`, `GitRepos.wlx` and `lang\` and add it under *Lister plugins (.WLX)*.
 
 **Requirements:** Total Commander (tested with 11.58, 64-bit; the 32-bit build is included), [Git for Windows](https://git-scm.com/download/win) (`git.exe` in `PATH`, or `Git=` in the ini). Optional: the [GitHub CLI](https://cli.github.com/) logged in (`gh auth login`), then releases of private repositories work and GitHub allows 5000 requests an hour instead of 60.
 
@@ -92,7 +92,7 @@ The two folders collect the open issues and the open pull requests of **all your
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.7.0.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.8.0.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -233,7 +233,7 @@ HideArchived=0
 CloneTo=
 ; theme of the commit window and the patch viewer: light / dark / auto (= Total Commander)
 Theme=auto
-; uk / ru / en / auto (= Total Commander)
+; auto (= Total Commander's language), en (built-in), or any code from lang\<code>.lng (uk, ru, ...)
 Language=auto
 ; 1 = write GitRepos.log next to the plugin (calls of Total Commander and their duration), for bug reports
 Debug=0
@@ -248,6 +248,15 @@ Markdown=1
 ``
 
 The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitRepos`); `Theme` and `Language` can go there too.
+
+### Localization (`lang\*.lng`)
+
+Translations live in plain UTF-8 files inside the `lang\` folder next to the plugin (`en.lng`, `uk.lng`, `ru.lng` are included in the release zip; English is also built into the DLL as a fallback). The **Language** drop-down in Settings lists every `.lng` file found in `lang\`.
+
+To add your own language (for example German):
+1. Copy `lang\en.lng` to `lang\de.lng`.
+2. Edit `[Meta]` (`Name=Deutsch`, `Plural=en` — supports `en`, `slavic`, `polish`, `czech`, `french`, `none`, plus `TC=` and `WinLang=` for auto-detection) and translate the values under `[Strings]`.
+3. Select it in Settings (or set `Language=de` in `GitRepos.ini`). Missing keys or mismatched `%` format placeholders safely fall back to English. The Lister plugin checks its own `lang\` folder first and falls back to `..\..\wfx\GitRepos\lang\`.
 
 ## Speed
 
@@ -275,6 +284,17 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 4.8.0 (2026-12-16)
+
+- `[+]` **External localization (`lang\*.lng`):** UI strings moved into UTF-8 files (`en.lng`, `uk.lng`, `ru.lng` included in both zips, built-in English fallback). Settings dynamically lists all `.lng` files in `lang\`, supports pluralization rules (`en`, `slavic`, `polish`, `czech`, `french`, `none`), TC/Windows auto-detection via `[Meta]`, and format-specifier safety checks. Drop a new `lang\<code>.lng` file to add any language without rebuilding.
+- `[+]` **Cancellable `git` in the Commit window:** clicking **Cancel** (or pressing `Esc` / closing the window while a command runs) terminates the entire `git` process tree (including child `ssh`) via a Windows Job Object so the window never hangs on a stalled fetch/pull/push.
+- `[+]` **Commit window draggable splitter & rich diff:** drag the vertical splitter between the file list and diff preview (ratio remembered); the diff pane now uses the Lister patch renderer with old/new line numbers, tinted lines and word-level change highlights.
+- `[+]` **Modern folder picker (`IFileOpenDialog`):** Settings (`Roots` list), *Find on a disk*, and *New repository* now use the modern Explorer folder dialog (with automatic fallback to `SHBrowseForFolder`).
+- `[~]` **Unified UI and full DPI scaling (100–200%):** Settings, *New repository*, the `Roots` list, scan progress, bulk progress (*Pull all* / *Push all* / *Search*), Commit window and message boxes now share one DPI-aware UI layer with consistent system fonts, light/dark theme, buttons, accessible `BS_AUTOCHECKBOX` controls, and `Ctrl+Tab` / `Ctrl+Shift+Tab` tab switching in Settings.
+- `[~]` **Message boxes (`gr_msgbox`):** clamped to the active monitor's work area, long messages switch automatically to a scrollable text box, and `MB_ICONERROR` now has its own red `×` badge distinct from warnings.
+- `[-]` **Fixed lock held during GitHub HTTP:** `rels_get()` no longer holds its critical section across network requests, preventing UI stalls when other threads read release status.
+- `[-]` **Fixed pluralization, thread safety & startup:** fixed `"1 assets"` / `"1 файлів"` plural forms, made translation/plural buffers thread-local (`__thread`), moved `GitRepos.ini` loading out of `DllMain`, and switched bulk progress updates to `WM_TIMER` instead of cross-thread window text updates.
 
 ### 4.7.0 (2026-12-16)
 

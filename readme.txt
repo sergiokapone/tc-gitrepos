@@ -1,4 +1,4 @@
-GitRepos 4.7.0 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
+GitRepos 4.8.0 - git repositories in Total Commander (file system + Lister plugin, 32 and 64 bit)
 ==============================================================================================
 
 GitRepos shows all your git repositories as one virtual folder in Network Neighborhood
@@ -7,9 +7,9 @@ and uncommitted changes, an overview of each repository, plus a window to commit
 and push. The same DLL is also a Lister plugin that shows .patch / .diff files in colour.
 
 INSTALLATION
-  Open GitRepos-4.7.0.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open GitRepos-4.8.0.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "Git repositories".
-  Recommended: also open GitRepos-Lister-4.7.0.zip and confirm (the patch viewer). If another
+  Recommended: also open GitRepos-Lister-4.8.0.zip and confirm (the patch viewer). If another
   viewer takes .patch files first, move GitRepos up in Configuration > Options > Plugins >
   Lister plugins > Configure.
   Needs Git for Windows (git.exe in PATH, or Git= in the ini). Optional: the GitHub CLI
@@ -115,9 +115,10 @@ INSIDE A REPOSITORY
 
 COMMIT AND PUSH WINDOW (theme and language of Total Commander)
   - Changed files with check boxes: checked = in the next commit (git add / git restore --staged).
-  - Coloured diff of the selected file.
+  - Draggable splitter between the file list and a coloured diff with line numbers and word highlights.
   - Commit message, Commit (Ctrl+Enter), Commit + Push, Amend / undo (forgotten files, new message or undo for the last unpushed commit).
   - Fetch, Pull (fast-forward only, never creates a merge), Push (sets the upstream of a new branch).
+  - Cancel button (or Esc) stops a running git command and its child ssh process.
   - Right click on a file: open, show in folder, copy path, check/uncheck all, add to .gitignore.
   - Esc closes, F5 refreshes. Nothing is ever deleted or reverted.
 
@@ -146,6 +147,11 @@ SETTINGS  (copy GitRepos.ini.example to GitRepos.ini next to the plugin; all key
   Language; [View] LineNumbers, Wrap, FontSize for the patch viewer (its ini is the one next to
   GitRepos.wlx64).
   Every key is explained in GitRepos.ini.example.
+
+LOCALIZATION (lang\*.lng)
+  External UTF-8 translation files live in lang\ next to the plugin (en.lng, uk.lng, ru.lng included;
+  built-in English fallback). Copy lang\en.lng to lang\<code>.lng to add your own language — it appears
+  automatically in the Settings Language list.
 
 SAFETY AND PRIVACY
   - Browsing never writes to a repository (git status runs with --no-optional-locks).
