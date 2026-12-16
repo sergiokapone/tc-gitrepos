@@ -16,7 +16,7 @@
 - **Own icons** for every kind of item.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs, needs nothing but `git`.
 
-Freeware. Version **4.5.4**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
+Freeware. Version **4.6.0**. [Download](https://github.com/sergiokapone/tc-gitrepos/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — GitRepos is free; if it saves you time, a small donation helps to keep it going.
 
@@ -55,10 +55,10 @@ Freeware. Version **4.5.4**. [Download](https://github.com/sergiokapone/tc-gitre
 
 ## Installation
 
-1. Download `GitRepos-4.5.4.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
+1. Download `GitRepos-4.6.0.zip` from the [releases page](https://github.com/sergiokapone/tc-gitrepos/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\GitRepos` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **Git repositories**.
-4. Recommended: also install the patch viewer, `GitRepos-Lister-4.5.4.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
+4. Recommended: also install the patch viewer, `GitRepos-Lister-4.6.0.zip`, the same way. Then commits, diffs and the overviews open in colour (without it they open as plain text). Total Commander puts a new Lister plugin at the end of the list; if another viewer (for example a text or syntax viewer) takes `.patch` files first, move **GitRepos** up in *Configuration › Options › Plugins › Lister plugins (.WLX) › Configure*.
 
 Manual installation: copy `GitRepos.wfx` and `GitRepos.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*; for the viewer add `GitRepos.wlx64` / `GitRepos.wlx` under *Lister plugins (.WLX)*.
 
@@ -214,8 +214,9 @@ The repositories that are on GitHub but not on this PC are in the same root list
 Enter on **Commit and Push** (or on a file in **Changes**) opens a window in the colours of Total Commander (light or dark):
 
 - **Left:** the changed files with a check box. **Checked = in the next commit** (`git add`), unchecked = not (`git restore --staged`). Click the box, press Space or double-click.
+- **Merge conflicts:** a conflicted file is marked **U** and is unchecked. Nothing is committed while there are conflicts. Edit the file, then check it: that means "resolved" (the window asks first if the conflict markers are still there). **Check all** and **Uncheck all** leave conflicted files alone.
 - **Right:** the coloured diff of the selected file.
-- **Bottom:** the commit message; **Commit** (Ctrl+Enter) and **Commit + Push**. When no file is checked, the window offers to commit all changes.
+- **Bottom:** the commit message; **Commit** (Ctrl+Enter) and **Commit + Push**. When no file is checked, the window offers to commit all changes. An unfinished message is kept for the repository while Total Commander runs, so closing the window does not lose it.
 - **Amend / undo** (for a mistake you notice right after committing): the checked files are added to the last commit and/or its message is replaced by the text of the field. Only for a commit that is not on a remote yet, a window asks first, and the old commit stays reachable through `git reflog`. With nothing checked and an empty message the same button offers to **undo the last commit** (`git reset --soft`): its files return to the list of changes and its message to the field. After a push the button explains why it cannot be used.
 - **Top:** the branch with `↑ ↓`, and **Fetch**, **Pull** and **Push**. The buttons carry the numbers (**Push ↑2**, **Pull ↓3**); when nothing is left to commit and something is not pushed, **Push** is the highlighted button and the right pane lists the commits on each side. Pull only fast-forwards (`git pull --ff-only`), so it never creates a merge commit behind your back. The first push of a new branch sets its upstream (`git push -u origin HEAD`).
 - Right-click a file: open it, show it in its folder (Total Commander), copy the path, check all / uncheck all, add it to `.gitignore`.
@@ -240,7 +241,7 @@ Total Commander does not ask a file system plugin anything on F3 on a folder, so
 
 ## Patch and Markdown viewer (Lister)
 
-The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.5.4.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
+The same DLL, installed as a Lister plugin (`GitRepos-Lister-4.6.0.zip`), shows `.patch`, `.diff` and `.rej` files: what Commits and Changes give, `git format-patch` files, saved `git diff` / `git log -p` output and plain unified diffs from any tool. It also draws the overviews.
 
 ![A commit in the patch viewer, dark theme](screenshots/5-diff-dark.png)
 
@@ -421,6 +422,18 @@ The patch viewer reads the `GitRepos.ini` next to its own DLL (`plugins\wlx\GitR
 - Git LFS files are shown as their pointer files inside branches and tags.
 
 ## Changelog
+
+### 4.6.0 (2026-12-16)
+- **Merge conflicts in the commit window:** a conflicted file is marked **U** and unchecked, nothing is committed while conflicts remain, checking the edited file means "resolved" (with a question if the markers are still in it), *Check all* / *Uncheck all* leave conflicts and the merge alone.
+- Del on a repository now counts commits made on a detached HEAD and warns about linked worktrees.
+- *Update all* and AutoFetch leave the **Archive** group alone.
+- Repositories with the same folder names, or in folders called like a row of the list (`local`, `Settings` ...), get their own names and open.
+- Markdown: a line that starts with a link is no longer dropped; a file full of `>` no longer crashes the viewer.
+- Commit window: a long list of unpushed commits is shown whole; an unfinished message survives closing the window; *Add to .gitignore* works for names with `[ ]`; Push without `origin` explains what to do.
+- Clone into a folder with `%` in its path; search for text with quotes or a trailing backslash; the window of Total Commander no longer hangs as "not responding" during a search.
+- Dark theme: the progress window of Search and *Update all*, the active tab *Folders* of the settings.
+- Settings: number fields take only digits; the *Pull requests* check box shows what is really in effect.
+- Ctrl+C in a message box copies its text; downloaded release archives older than three days are removed from `%TEMP%\GitRepos`.
 
 ### 4.5.4 (2026-12-15)
 - **One list for everything:** one field *Where to look for repositories* with a **...** button instead of two. The list is like the "Edit environment variable" window of Windows (Add, Edit, Browse..., Delete, Move up / Move down); every row says what it is: a **folder** (searched inside), a **repository** (has `.git`) or *not found*. An old `Repos=` list in your ini is moved into this list when you press OK; *Clone* goes to the first folder of the list.
